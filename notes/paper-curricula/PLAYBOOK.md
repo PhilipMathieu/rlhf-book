@@ -29,8 +29,22 @@ it again without the URL to add or remove sources:
 - `--drop KEY`: remove a source
 - `--alias NAME`: every name the course or a caption might use
 
-A page that needs JavaScript is refused as empty; use its raw README or leave it
-out. Text, PDFs and `dossier.md` go to `sources/<slug>/`.
+**No paper, only a post?** Start with the post and its publication date:
+
+```bash
+uv run python notes/paper-curricula/scripts/ingest.py --slug <slug> --post BLOG=<url> --date YYYY-MM-DD --alias "Model name"
+```
+
+If the post says nothing about post-training, stop and tell the user before
+writing: this is a library of training recipes. Never fill gaps from an earlier
+model or from news coverage.
+
+**Page refused as empty?** It needs JavaScript. Use its raw README, or open it in
+a browser, save the visible text to a file, and add `--text KEY=FILE` to the
+same command. Type out tables that are images at the end of that file, under
+`[Typed from an image]`, and check them twice: the checker only sees your copy.
+
+Text, PDFs and `dossier.md` go to `sources/<slug>/`.
 
 ## 2. Read
 
@@ -38,7 +52,8 @@ out. Text, PDFs and `dossier.md` go to `sources/<slug>/`.
   table including the appendix, ablations, and limitations. Look at the pipeline
   figure in the PDF; arrows are missing from the text.
 - In the dossier: section 3 lists which course topics appear and where, section 5
-  the tables, section 6 the figures.
+  the tables, section 6 the figures. "No match" only means the paper does not use
+  those words; the technique may be there under another name.
 
 ## 3. Record scores by stage
 
@@ -68,8 +83,14 @@ Under each stage, list the course topics it uses:
 <!-- /lookup -->
 ```
 
+Copy values exactly, since 6,094 does not match 6,094.2 in the check. Add a
+section where the paper needs one: data or settings shared by several stages, a
+separate run such as R1-Zero, or distilled models. If a stage does not continue
+from the one before it, say so above the results table.
+
 Topics are the keys in `data/course_index.json`. Pick the ones a reader would
-want at that stage, usually one to five. If the paper uses something the course
+want at that stage, usually one to five. List only what the final model used, since the README counts
+each one as a use; mention things tried and dropped in a bullet. If the paper uses something the course
 covers but the index lacks, add an entry: book section, slide title, recording
 time and a search pattern. Copy headings exactly.
 
@@ -97,6 +118,10 @@ the passage it links and read all of it:
 ```bash
 uv run python notes/paper-curricula/scripts/check_note.py --show <slug>
 ```
+
+The output is long, so save it to a file and read it in parts. An excerpt can
+miss the supporting sentence, and facts from a figure will not appear: open the
+PDF page for those.
 
 Look for the wrong model size or stage, "all" or "only" that goes further than
 the paper, and a value that another table contradicts. "Not reported" means you

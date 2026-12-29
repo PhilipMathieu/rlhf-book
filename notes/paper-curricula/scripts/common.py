@@ -40,7 +40,7 @@ def squash(text: str) -> str:
 
 
 SITE = "https://rlhfbook.com"
-CITE = re.compile(r"\[([A-Z][A-Z0-9]*)(?: p\. (\d+))?\](?![(:])")  # [T3 p. 17] or [CARD]
+CITE = re.compile(r"\[([A-Z][A-Z0-9]*)(?: p\. (\d+))?\](?!\()")  # [T3 p. 17] or [CARD]
 
 
 @functools.cache
@@ -50,7 +50,8 @@ def course_index() -> dict[str, dict]:
 
 
 def slugs() -> list[str]:
-    return sorted(p.stem for p in DATA.glob("*.json") if p.stem != "course_index")
+    """Models with a factsheet; one that is only fetched so far is left out."""
+    return sorted(p.stem for p in DATA.glob("*.json") if p.stem != "course_index" and (NOTES / p.with_suffix(".md").name).is_file())
 
 
 def book_url(chapter: str, heading: str | None) -> str:
@@ -105,6 +106,10 @@ def load_data(slug: str) -> dict:
 
 def pages(slug: str, key: str) -> dict[int, str]:
     path = SOURCES / slug / f"{key}.txt"
+    src = load_data(slug)["sources"].get(key, {})
+    if not path.is_file() and src.get("saved_by_hand"):
+        raise FileNotFoundError(f"{key} was saved by hand and is not on this machine: save the text of "
+                                f"{src['url']} and run ingest.py --slug {slug} --text {key}=FILE")
     if not path.is_file():
         raise FileNotFoundError(
             f"{path.relative_to(REPO)} is missing; run: "

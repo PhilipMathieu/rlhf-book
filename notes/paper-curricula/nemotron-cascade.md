@@ -228,7 +228,7 @@
 Cascade 2 reports final scores only. Cascade 1 reports every stage:
 
 <!-- scoreboard: 0 -->
-Nemotron-Cascade 1, 8B unified model; thinking on, except IFEval (thinking off). Change from the previous stage in brackets. [C1 p. 14], [C1 p. 19], [C1 p. 21], [C1 p. 24], [C1 p. 25], [C1 p. 28]
+Nemotron-Cascade 1, 8B unified model; thinking on, except IFEval (thinking off). Change from the previous column in brackets. [C1 p. 14], [C1 p. 19], [C1 p. 21], [C1 p. 24], [C1 p. 25], [C1 p. 28]
 
 | Benchmark | SFT | RLHF | IF-RL | Math RL | Code RL | SWE RL |
 |---|---|---|---|---|---|---|

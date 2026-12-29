@@ -80,6 +80,22 @@
    "4:21"
   ]
  },
+ "distillation": {
+  "title": "Distillation by training on model outputs",
+  "pattern": "distill",
+  "book": [
+   "12-synthetic-data",
+   "Distillation with Synthetic Data"
+  ],
+  "slides": [
+   "lec7-chap12-synthetic-data",
+   "Distillation 2: The synthetic-data generation pipeline"
+  ],
+  "video": [
+   "6nyJ8y8ghsE",
+   "8:41"
+  ]
+ },
  "preference-data": {
   "title": "Preference data",
   "pattern": "preference (data|dataset|pair)|helpsteer|ultrafeedback",
@@ -271,6 +287,38 @@
   "video": [
    "o4AB5xHIDdM",
    "3:29"
+  ]
+ },
+ "format-rewards": {
+  "title": "Format and language-consistency rewards",
+  "pattern": "format reward|language consistency",
+  "book": [
+   "07-reasoning",
+   "Common Practices in Training Reasoning Models"
+  ],
+  "slides": [
+   "lec5-chap7",
+   "Recipe decisions (2/4)"
+  ],
+  "video": [
+   "o4AB5xHIDdM",
+   "40:10"
+  ]
+ },
+ "inference-scaling": {
+  "title": "Inference-time scaling",
+  "pattern": "inference-time (compute|scaling)|test-time (compute|scaling)|majority vot|self-consistency",
+  "book": [
+   "07-reasoning",
+   "RL Training vs. Inference-Time Scaling"
+  ],
+  "slides": [
+   "lec5-chap7",
+   "Recall: RL training vs inference-time scaling"
+  ],
+  "video": [
+   "o4AB5xHIDdM",
+   "5:46"
   ]
  },
  "prompt-filtering": {

@@ -1,0 +1,32 @@
+{
+  "slug": "glm-5-3",
+  "aliases": [
+    "GLM-5.3"
+  ],
+  "sources": {
+    "BLOG": {
+      "role": "post",
+      "url": "https://z.ai/blog/glm-5.3",
+      "published": "2026-08-14",
+      "retrieved": "2026-12-29",
+      "saved_by_hand": true
+    },
+    "B52": {
+      "role": "page",
+      "url": "https://z.ai/blog/glm-5.2",
+      "retrieved": "2026-12-29",
+      "saved_by_hand": true
+    },
+    "CARD": {
+      "role": "page",
+      "url": "https://huggingface.co/zai-org/GLM-5.3/raw/main/README.md",
+      "retrieved": "2026-12-29"
+    },
+    "CONFIG": {
+      "role": "page",
+      "url": "https://huggingface.co/zai-org/GLM-5.3/raw/main/config.json",
+      "retrieved": "2026-12-29"
+    }
+  },
+  "scoreboards": []
+}

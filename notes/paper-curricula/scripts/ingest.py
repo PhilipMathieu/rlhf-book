@@ -8,6 +8,9 @@
 --with    another paper the note is *about* (an earlier version of the model)
 --context a paper needed only for background (base-model report)
 --page    a web page or raw README (model card, dataset card)
+--post    KEY=URL: a blog post that is the main source, when there is no paper
+--date    publication date of that post, YYYY-MM-DD
+--text    KEY=FILE: use this saved text for a page that cannot be fetched
 --drop    remove a source by its key
 
 Once data/<slug>.json exists, the URL can be left out to change other sources.
@@ -101,12 +104,18 @@ def fetch_text(slug: str, key: str, src: dict) -> None:
         text = subprocess.run(["pdftotext", "-layout", str(path), "-"],
                               check=True, capture_output=True, text=True).stdout
         chunks = text.rstrip("\f").split("\f")
+    elif src.get("saved_by_hand"):
+        if not out.is_file():
+            print(f"  {key}: MISSING. Open {src['url']}, save its text to a file, and run --text {key}=FILE")
+        else:
+            print(f"  {key}: {src.get('title') or src['url']} (saved by hand, kept)")
+        return
     else:
         chunks = [visible_text(get(src["url"]).decode("utf-8", "replace"))]
         if len(chunks[0].strip()) < MIN_PAGE_CHARS:
             sys.exit(f"{key}: {src['url']} has only {len(chunks[0].strip())} characters of text; it probably "
                      f"needs JavaScript.\nNothing was saved to data/{slug}.json. Try a raw README or another "
-                     f"page, or leave it out.")
+                     f"page, or save the text from a browser and add --text {key}=FILE.")
     out.write_text("".join(f"=== page {i} ===\n{t}\n" for i, t in enumerate(chunks, 1)),
                    encoding="utf-8")
     print(f"  {key}: {src.get('title') or src['url']} ({len(chunks)} pages)")
@@ -148,7 +157,7 @@ def dossier(slug: str, data: dict) -> str:
     all_sections = [(p.relative_to(c.REPO).as_posix(), s) for p in c.course_files() for s in c.sections(p)]
     out += ["## 3. Course topics in the paper", "",
             "Keys for `<!-- lookup: ... -->`. A topic with no key needs an entry in data/course_index.json.", ""]
-    main_pages = {k: c.pages(slug, k) for k, s in data["sources"].items() if s["role"] == "paper"}
+    main_pages = {k: c.pages(slug, k) for k, s in data["sources"].items() if s["role"] in ("paper", "post")}
     rows = []
     for key, topic in c.course_index().items():
         rx = re.compile(topic["pattern"])
@@ -195,6 +204,9 @@ def main() -> None:
     ap.add_argument("--context", action="append", default=[], metavar="KEY=ARXIV")
     ap.add_argument("--page", action="append", default=[], metavar="KEY=URL")
     ap.add_argument("--refetch", metavar="SLUG", help="re-download pinned sources, rebuild the dossier")
+    ap.add_argument("--post", metavar="KEY=URL", help="main source when there is no paper")
+    ap.add_argument("--date", metavar="YYYY-MM-DD", help="publication date of --post")
+    ap.add_argument("--text", action="append", default=[], metavar="KEY=FILE")
     ap.add_argument("--drop", action="append", default=[], metavar="KEY")
     a = ap.parse_args()
 
@@ -202,8 +214,10 @@ def main() -> None:
     if not slug or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
         ap.error("give an arXiv URL and --slug (lowercase-with-dashes), or --refetch SLUG")
     path = c.DATA / f"{slug}.json"
-    if not a.url and not path.is_file():
-        ap.error(f"{slug} is new, so it needs an arXiv URL")
+    if not (a.url or a.post or path.is_file()):
+        ap.error(f"{slug} is new, so it needs an arXiv URL or --post KEY=URL")
+    if a.post and not re.fullmatch(r"\d{4}-\d\d-\d\d", a.date or ""):
+        ap.error("--post needs --date YYYY-MM-DD")
     data = c.load_data(slug) if path.is_file() else {"slug": slug, "aliases": [], "sources": {}, "scoreboards": []}
 
     for key in a.drop:
@@ -220,15 +234,30 @@ def main() -> None:
         for spec in specs:
             key, ref = spec.split("=", 1)
             data["sources"][key] = resolve(ref, role)
+    if a.post:
+        key, url = a.post.split("=", 1)
+        data["sources"][key] = {"role": "post", "url": url, "published": a.date,
+                                "retrieved": datetime.date.today().isoformat()}
     for spec in a.page:
         key, url = spec.split("=", 1)
         data["sources"][key] = {"role": "page", "url": url, "retrieved": datetime.date.today().isoformat()}
     data["aliases"] = list(dict.fromkeys(data["aliases"] + a.alias))
 
+    for spec in a.text:
+        key, file = spec.split("=", 1)
+        if key not in data["sources"]:
+            ap.error(f"add {key} with --post or --page first")
+        text = Path(file).read_text(encoding="utf-8")
+        data["sources"][key]["saved_by_hand"] = True
+        out = c.SOURCES / slug / f"{key}.txt"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(f"=== page 1 ===\n{text}\n", encoding="utf-8")
     print(f"sources for {slug}:")
     for key, src in data["sources"].items():
         fetch_text(slug, key, src)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if any(not (c.SOURCES / slug / f"{k}.txt").is_file() for k in data["sources"]):
+        sys.exit("some text is missing, so there is no dossier yet")
     dest = c.SOURCES / slug / "dossier.md"
     dest.write_text(dossier(slug, data), encoding="utf-8")
     print(f"wrote {path.relative_to(c.REPO)}\nwrote {dest.relative_to(c.REPO)}")
