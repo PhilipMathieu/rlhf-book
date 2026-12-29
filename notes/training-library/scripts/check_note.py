@@ -49,17 +49,20 @@ def blocks(text: str):
 
 def powers(text: str) -> set[float]:
     """0.000003 for each 3e-6. PDF text often puts the exponents of a table row on
-    their own line just above it; each belongs to the number that ends below it."""
+    their own line just above it; each belongs to the number that ends below it.
+    With one exponent per number they pair in order; otherwise only a clear match counts."""
     text = c.fold(text)
     found = {float(f"{m}e-{e}") for m, e in SCI.findall(text)}
     lines = [line for line in text.splitlines() if line.strip()]
     for above, line in zip(lines, lines[1:]):
         if EXPONENTS.match(above):
             raised = [(m.start(), m[1]) for m in re.finditer(r"[-−](\d+)", above)]
-            for m in BARE_POWER.finditer(line):
-                at, e = min(raised, key=lambda r: abs(r[0] - m.end()))
-                if abs(at - m.end()) <= 3:
-                    found.add(float(f"{m[1]}e-{e}"))
+            bare = list(BARE_POWER.finditer(line))
+            for i, m in enumerate(bare):
+                options = raised[i:i + 1] if len(raised) == len(bare) else raised
+                near = [e for at, e in options if abs(at - m.end()) <= 3]
+                if len(near) == 1:
+                    found.add(float(f"{m[1]}e-{near[0]}"))
     return found
 
 
