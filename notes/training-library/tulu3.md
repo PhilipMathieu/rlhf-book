@@ -19,8 +19,7 @@
 | **Used for SFT** | 939,344 prompts | [T3 p. 12] |
 | **Used for DPO** | 425,145 prompts available; mixes below | [T3 p. 12] |
 | **Persona prompts** | Synthetic math, code and instruction-following prompts, written by GPT-4o from ~250K personas | [T3 p. 13] |
-| **Decontamination** | 8-gram matching; a test item matches if more than 50% of its tokens overlap one training item | [T3 p. 14] |
-| **Threshold** | A dataset is contaminated if it overlaps more than 2% of any evaluation | [T3 p. 14] |
+| **Decontamination** | 8-gram matching. A test item matches if more than 50% of its tokens overlap one training item; a dataset is contaminated if it overlaps more than 2% of any evaluation | [T3 p. 14] |
 
 <!-- lookup: recipes, sft-data, synthetic-data, contamination -->
 
@@ -68,7 +67,7 @@
 | **Batch size** | 128 | 128 | 256 | [T3 p. 28], [T3 p. 47] |
 | **β** | 5 | 5 | 5 | [T3 p. 28], [T3 p. 47] |
 | **Epochs** | 1 | 1 | 1 | [T3 p. 28], [T3 p. 47] |
-| **Compute** | 10 h, 8 H100 | 19 h, 64 H100 | | [T3 p. 27] |
+| **Compute** | 10 h, 8 H100 | 19 h, 64 H100 | – | [T3 p. 27] |
 
 - Also tried: DPO, SimPO [T3 p. 27] and PPO. PPO scored about the same or slightly lower, at 28 hours on two nodes against 4 on one [T3 p. 29]
 - More unique prompts helped [T3 p. 23]; extra pairs from the same prompts did not [T3 p. 24]
@@ -94,8 +93,7 @@
 | **Data, 405B** | MATH only | [T3 p. 47] |
 | **Reward** | 10 if verified correct, otherwise 0 | [T3 p. 31] |
 | **Algorithm** | PPO with a KL penalty | [T3 p. 31] |
-| **Value model** | Started from a reward model | [T3 p. 32] |
-| **Value model, 405B** | 8B in size | [T3 p. 46] |
+| **Value model** | Started from a reward model; for 405B, 8B in size | [T3 p. 32], [T3 p. 46] |
 | **Discount, GAE λ, clip** | 1.0, 0.95, 0.2 | [T3 p. 29] |
 
 | | 8B | 70B | 405B | Source |

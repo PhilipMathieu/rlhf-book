@@ -62,7 +62,6 @@
 | **IcePop limit (written β)** | 2: tokens are dropped if sampler and trainer probabilities differ by more than this factor | [G5 p. 12] |
 
 - A non-deterministic top-k step in sparse attention sharply degraded RL after a few steps; a deterministic one fixed it [G5 p. 12]
-- IcePop was introduced with Ring-1T [RING p. 6]
 
 <!-- lookup: rlvr, grpo, prompt-filtering, kl-rlvr, off-policy-correction -->
 
@@ -203,6 +202,5 @@ The paper reports no scores between stages. Final model against its predecessor:
 [G5 p. 18]: https://arxiv.org/pdf/2602.15763v2#page=18
 [G5 p. 20]: https://arxiv.org/pdf/2602.15763v2#page=20
 [G5 p. 23]: https://arxiv.org/pdf/2602.15763v2#page=23
-[RING p. 6]: https://arxiv.org/pdf/2510.18855v2#page=6
 
 <!-- /sources -->

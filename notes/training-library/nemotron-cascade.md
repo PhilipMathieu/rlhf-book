@@ -43,8 +43,8 @@
 | RLHF | 25 (table) or about 30 (text) | 128 × 16 | 16K | [C2 p. 25], [C2 p. 15] |
 | Long context | 30 | 128 × 16 | 49K | [C2 p. 25] |
 | Code | 22 | 128 × 16 | 118K | [C2 p. 25] |
-| SWE, single-turn | 40–50 | 128 × 16 | | [C2 p. 15], [C2 p. 16] |
-| SWE, agentic | not reported | 16 × 64 | 256K context | [C2 p. 16], [C2 p. 26] |
+| SWE, single-turn | 40–50 | 128 × 16 | – | [C2 p. 15], [C2 p. 16] |
+| SWE, agentic | – | 16 × 64 | 256K context | [C2 p. 16], [C2 p. 26] |
 
 <!-- lookup: grpo, kl -->
 
@@ -247,15 +247,6 @@ Nemotron-Cascade 1, 8B unified model; thinking on, except IFEval (thinking off).
 ![Score after each stage](figures/nemotron-cascade/scoreboard-0.png)
 <!-- /scoreboard -->
 
-| Cascade 1 stage, 8B unified | Steps | Source |
-|---|---|---|
-| RLHF | 800 | [C1 p. 46] |
-| Instruction following | 2300, then 800 | [C1 p. 47] |
-| Math | 500 | [C1 p. 47] |
-| Code | 90 | [C1 p. 48] |
-
-- Each of these stages used 8 rollouts per prompt [C1 p. 46], [C1 p. 47], [C1 p. 48]
-
 ## Not reported
 
 - Cascade 2 scores after each stage
@@ -289,9 +280,6 @@ Nemotron-Cascade 1, 8B unified model; thinking on, except IFEval (thinking off).
 [C1 p. 24]: https://arxiv.org/pdf/2512.13607v2#page=24
 [C1 p. 25]: https://arxiv.org/pdf/2512.13607v2#page=25
 [C1 p. 28]: https://arxiv.org/pdf/2512.13607v2#page=28
-[C1 p. 46]: https://arxiv.org/pdf/2512.13607v2#page=46
-[C1 p. 47]: https://arxiv.org/pdf/2512.13607v2#page=47
-[C1 p. 48]: https://arxiv.org/pdf/2512.13607v2#page=48
 [C2 p. 1]: https://arxiv.org/pdf/2603.19220v2#page=1
 [C2 p. 6]: https://arxiv.org/pdf/2603.19220v2#page=6
 [C2 p. 7]: https://arxiv.org/pdf/2603.19220v2#page=7

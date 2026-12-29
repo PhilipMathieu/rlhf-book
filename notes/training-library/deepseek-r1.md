@@ -48,6 +48,28 @@
 
 <!-- /lookup -->
 
+## Shared RL settings
+
+Used for both R1-Zero and stage 2; stage 4 is mostly the same [R1 p. 8].
+
+| | Value | Source |
+|---|---|---|
+| **Algorithm** | GRPO | [R1 p. 2] |
+| **KL coefficient** | 0.001; the reference model is replaced with the latest policy every 400 steps | [R1 p. 3], [R1 p. 7] |
+| **Learning rate** | 3e-6 | [R1 p. 3], [R1 p. 7] |
+| **Batch size** | 512: 32 questions × 16 outputs | [R1 p. 3], [R1 p. 7] |
+| **Rollouts** | 8,192 outputs at a time, split into 16 mini-batches, one epoch | [R1 p. 3], [R1 p. 7] |
+| **Temperature** | 1 | [R1 p. 3], [R1 p. 7] |
+
+<!-- lookup: grpo, kl-rlvr -->
+
+**In the course**
+
+- *GRPO:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#group-relative-policy-optimization-grpo) · [Lec 3 slide 81](https://rlhfbook.com/teach/course/lec3-chap6-p1/#81) · [video 51:18](https://www.youtube.com/watch?v=K_Sj_-1BUMM&t=3078) · [code](../../code/policy_gradients/README.md)
+- *KL penalty in RLVR:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#double-regularization) · [Q&A 3 slide 7](https://rlhfbook.com/teach/course/qa-03/#7) · [video 4:17](https://www.youtube.com/watch?v=6StK9ttLNbQ&t=257)
+
+<!-- /lookup -->
+
 ## Separate run: R1-Zero
 
 | | Value | Source |
@@ -55,12 +77,6 @@
 | **Starts from** | DeepSeek-V3-Base, with no SFT | [R1 p. 2], [R1 p. 4] |
 | **Data** | Reasoning prompts: math, coding, logic | [R1 p. 3] |
 | **Reward** | Accuracy plus format (`<think>` tags), equal weight; no reward models | [R1 p. 4] |
-| **Algorithm** | GRPO | [R1 p. 2] |
-| **KL coefficient** | 0.001; the reference model is replaced with the latest policy every 400 steps | [R1 p. 3] |
-| **Learning rate** | 3e-6 | [R1 p. 3] |
-| **Batch size** | 512: 32 questions × 16 outputs | [R1 p. 3] |
-| **Rollouts** | 8,192 outputs at a time, split into 16 mini-batches, one epoch | [R1 p. 3] |
-| **Temperature** | 1 | [R1 p. 3] |
 | **Max response** | 32,768 tokens, then 65,536 after step 8.2K | [R1 p. 3] |
 | **Steps** | 10,400, or 1.6 epochs | [R1 p. 3] |
 | **Compute** | 64×8 H800 GPUs for about 198 hours | [R1 p. 35] |
@@ -68,17 +84,14 @@
 - AIME 2024 rose from 15.6 to 77.9 during training [R1 p. 4]; 86.7 with self-consistency decoding [R1 p. 5]
 - Known problems: poor readability and mixed languages [R1 p. 6]
 - In early tests, RL gave no meaningful gains on AIME with a 7B dense and a 16B mixture-of-experts model; it did at 32B, 230B and 671B [R1 p. 62], [R1 p. 63]
-- A separate RL-only run on Qwen2-Math-7B scored 22.3 on AIME 2024, against 7.9 for its instruct version [R1 p. 62]
 - PPO came close to GRPO on MATH after tuning GAE λ from 0.95 to 1.0, tested on DeepSeek-Coder-V2-Lite [R1 p. 16]
 - Early in R1's development, tried without success: [process reward models](https://rlhfbook.com/c/05-reward-models#process-reward-models) [R1 p. 63] and Monte Carlo tree search [R1 p. 63], [R1 p. 64]
 
-<!-- lookup: rlvr, grpo, kl-rlvr, format-rewards -->
+<!-- lookup: rlvr, format-rewards -->
 
 **In the course**
 
 - *RL with verifiable rewards (RLVR):* [Ch. 7](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lec 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
-- *GRPO:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#group-relative-policy-optimization-grpo) · [Lec 3 slide 81](https://rlhfbook.com/teach/course/lec3-chap6-p1/#81) · [video 51:18](https://www.youtube.com/watch?v=K_Sj_-1BUMM&t=3078) · [code](../../code/policy_gradients/README.md)
-- *KL penalty in RLVR:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#double-regularization) · [Q&A 3 slide 7](https://rlhfbook.com/teach/course/qa-03/#7) · [video 4:17](https://www.youtube.com/watch?v=6StK9ttLNbQ&t=257)
 - *Format and language-consistency rewards:* [Ch. 7](https://rlhfbook.com/c/07-reasoning#common-practices-in-training-reasoning-models) · [Lec 5 slide 32](https://rlhfbook.com/teach/course/lec5-chap7/#32) · [video 40:10](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=2410)
 
 <!-- /lookup -->
@@ -114,25 +127,17 @@
 | **Data** | Reasoning prompts | [R1 p. 6] |
 | **Reward** | Rule-based, plus language consistency | [R1 p. 6] |
 | **Language consistency** | Share of words in the chain of thought that are in the target language | [R1 p. 7] |
-| **Algorithm** | GRPO | [R1 p. 2] |
-| **KL coefficient** | 0.001; the reference model is replaced with the latest policy every 400 steps | [R1 p. 7] |
 | **Clip ratio ε** | 10 | [R1 p. 7] |
-| **Learning rate** | 3e-6 | [R1 p. 7] |
-| **Batch size** | 512: 32 questions × 16 outputs | [R1 p. 7] |
-| **Rollouts** | 8,192 outputs at a time, split into 16 mini-batches, one epoch | [R1 p. 7] |
-| **Temperature** | 1 | [R1 p. 7] |
 | **Max response** | 32,768 tokens | [R1 p. 7] |
 
 - A lower clip ratio cut gradients for many tokens and hurt performance; a higher one can make training unstable [R1 p. 8]
 - Language consistency reward, tested on the distilled Qwen 7B: math about the same, coding slightly lower [R1 p. 35], [R1 p. 37]
 
-<!-- lookup: rlvr, grpo, kl-rlvr, format-rewards -->
+<!-- lookup: rlvr, format-rewards -->
 
 **In the course**
 
 - *RL with verifiable rewards (RLVR):* [Ch. 7](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lec 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
-- *GRPO:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#group-relative-policy-optimization-grpo) · [Lec 3 slide 81](https://rlhfbook.com/teach/course/lec3-chap6-p1/#81) · [video 51:18](https://www.youtube.com/watch?v=K_Sj_-1BUMM&t=3078) · [code](../../code/policy_gradients/README.md)
-- *KL penalty in RLVR:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#double-regularization) · [Q&A 3 slide 7](https://rlhfbook.com/teach/course/qa-03/#7) · [video 4:17](https://www.youtube.com/watch?v=6StK9ttLNbQ&t=257)
 - *Format and language-consistency rewards:* [Ch. 7](https://rlhfbook.com/c/07-reasoning#common-practices-in-training-reasoning-models) · [Lec 5 slide 32](https://rlhfbook.com/teach/course/lec5-chap7/#32) · [video 40:10](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=2410)
 
 <!-- /lookup -->
@@ -178,7 +183,7 @@
 | **Reward, all prompts** | Language consistency added | [R1 p. 8] |
 | **Steps** | 1,700; general data and preference rewards only in the last 400 | [R1 p. 8] |
 | **Temperature** | 0.7; higher gave incoherent text | [R1 p. 8] |
-| **Other settings** | Mostly as in stage 2 | [R1 p. 8] |
+| **Other settings** | Mostly the shared ones above | [R1 p. 8] |
 
 | Reward model | Helpfulness | Safety | Source |
 |---|---|---|---|
@@ -211,7 +216,7 @@
 | **H800 GPU hours** | 101K | 5K | 41K | 147K | [R1 p. 37] |
 | **Cost at $2 per GPU hour** | $202K | $10K | $82K | $294K | [R1 p. 37] |
 
-- R1 used 64×8 H800 GPUs for about 4 days, or roughly 80 hours; this section of the paper gives the model size as 660B [R1 p. 35]
+- R1 used 64×8 H800 GPUs for about 4 days, or roughly 80 hours [R1 p. 35]
 - Rule-based rewards run asynchronously, overlapping with sampling and reward model scoring [R1 p. 17]
 
 ## Results by stage
@@ -244,7 +249,6 @@ DeepSeek-R1; thinking on; higher is better on every row. The figure adds the cha
 <!-- /scoreboard -->
 
 - Sampled at temperature 0.6 and top-p 0.95, up to 32,768 tokens [R1 p. 40]
-- Codeforces rating over the same four checkpoints: 1534, 1687, 1746, 2029 [R1 p. 9]
 - Majority voting takes R1 from 79.8 to 86.7 on AIME 2024 [R1 p. 60]
 
 <!-- lookup: inference-scaling, eval-variance -->
@@ -291,7 +295,7 @@ DeepSeek-R1; thinking on; higher is better on every row. The figure adds the cha
 
 - Exact size of the cold-start SFT set, number of steps in stage 2, and the clip ratio for R1-Zero
 - Compute for each stage of R1
-- A link to the SFT and RL data: the paper says it is released, but gives a placeholder address [R1 p. 66]
+- Where to download the SFT and RL data [R1 p. 66]
 
 ## Where the course mentions it
 

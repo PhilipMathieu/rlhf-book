@@ -83,6 +83,9 @@ Under each stage, list the course topics it uses:
 <!-- /lookup -->
 ```
 
+State each fact once. Settings shared by several stages go in one table before
+them, and each stage lists only what differs. Leave out settings of other models.
+
 Copy values exactly, since 6,094 does not match 6,094.2 in the check. Add a
 section where the paper needs one: data or settings shared by several stages, a
 separate run such as R1-Zero, or distilled models. If a stage does not continue

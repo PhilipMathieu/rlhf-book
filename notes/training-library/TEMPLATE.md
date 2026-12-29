@@ -22,8 +22,9 @@
 
 <One section per stage. Use these rows when the paper gives them, in this order:
 Data, Filtering, Reward (or Labels, Teachers), Algorithm, KL, then settings and
-compute. Add columns when settings differ by model size. Then short bullets for
-ablations and choices worth finding again...>
+compute. Add columns when settings differ by model size, and – where the source
+gives no value. Settings shared by several stages go in one "Shared RL settings"
+section. Then short bullets for ablations and choices worth finding again...>
 
 | | Value | Source |
 |---|---|---|

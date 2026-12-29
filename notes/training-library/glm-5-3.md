@@ -51,8 +51,8 @@
 
 ## RL method, carried over from GLM-5.2
 
-The GLM-5.3 post names the method SAO with compaction [BLOG]. The GLM-5.2 post
-describes the long-horizon RL method without using that name [B52]:
+The GLM-5.3 post calls it SAO with compaction [BLOG]; the details below are from
+the GLM-5.2 post, which does not use that name [B52].
 
 | | Value | Source |
 |---|---|---|
@@ -82,7 +82,7 @@ describes the long-horizon RL method without using that name [B52]:
 | **Throughput** | More than 2.3× faster end-to-end RL training on long coding tasks | [BLOG] |
 | **Distillation support** | Several teachers, with top-k or full-vocabulary on-policy distillation | [BLOG] |
 
-- GLM-5.2 merged more than ten expert models by on-policy distillation, in about two days [B52]. The GLM-5.3 post does not say whether this was repeated.
+- GLM-5.2 merged more than ten expert models by on-policy distillation, in about two days [B52]
 
 <!-- lookup: async-rl, off-policy-correction -->
 
