@@ -8,9 +8,11 @@ in `teach/course/`.
 ## Layout
 
 - `README.md` — this index
-- `<paper>.md` — one file per paper (copy `TEMPLATE.md` to start)
-- `scripts/` — exploratory analysis code; run from the repo root with
-  `uv run python notes/paper-curricula/scripts/<script>.py`
+- `TEMPLATE.md` — copy to `<paper>.md` to start a new paper
+- `<paper>.md` — one file per paper: **the readable prose source of truth**
+- `scripts/` — figure generators and the HTML exporter
+- `figures/<paper>/` — generated figures (gitignored PNGs)
+- `html/` — generated standalone HTML exports (gitignored)
 
 ## Index
 
@@ -50,10 +52,24 @@ examples live in `code/` (see `code/README.md` for the chapter mapping).
 
 ## Conventions
 
-- Notes are plain Markdown, any format that helps; no footer/analytics/slide
-  conventions apply since nothing here is published.
-- Cite papers with an arXiv link; quote hyperparameters verbatim with a page/
-  section pointer so claims are checkable later.
+- **Markdown is the source of truth.** Every paper file is readable on its
+  own: prose, verbatim hyperparameters with paper section pointers, and the
+  cross-link tables. Everything else is generated from it or from data files
+  next to it.
+- **Figures are placeholders in the Markdown.** Reference figures as
+  `![Caption](figures/<paper>/<name>.png)`. The PNGs live in
+  `figures/` and are **gitignored by default** — they are regenerable output,
+  not content. A figure generator script (`scripts/<paper>_figures.py`)
+  writes them. Commit a figure PNG only if it becomes load-bearing and you
+  don't want to regenerate (un-ignore it explicitly).
+- **Interactive figures:** a generator may also write `<name>.plotly.html`
+  next to the PNG. The HTML exporter inlines the plotly version and falls
+  back to the PNG image. Write the data-extraction part of the generator as
+  a pure function so both the PNG and plotly views come from the same numbers.
+- **HTML export is optional and generated.** `html/` is gitignored.
+  See `scripts/README.md` for commands.
+- Cite papers with an arXiv link; quote hyperparameters verbatim with a
+  page/section pointer so claims are checkable later.
 - Code that matures into a maintained, reader-facing example can be promoted
   into `code/<technique>/` — at that point it takes on that directory's
   conventions (CHANGELOG, README, smoke tests) and would go upstream.
