@@ -80,9 +80,13 @@ def cmd_download(_args):
     cmd = [
         "yt-dlp", "--skip-download", "--yes-playlist",
         "--write-auto-subs", "--write-subs", "--sub-langs", "en", "--sub-format", "vtt",
-        "--write-info-json", "-o", str(SUBS_DIR / "%(id)s.%(ext)s"), PLAYLIST_URL,
+        "--write-info-json", "-o", str(SUBS_DIR / "%(id)s.%(ext)s"),
+        "--sleep-requests", "3", "--sleep-subtitles", "5",
+        "--ignore-errors", "--retry-sleep", "10", "--fragment-retries", "3",
+        PLAYLIST_URL,
     ]
     print("Fetching English captions for the whole playlist (captions only, no videos)...")
+    print("Rate-limited? Wait a few minutes and re-run; existing files are skipped.")
     result = subprocess.run(cmd)
     sys.exit(result.returncode)
 
