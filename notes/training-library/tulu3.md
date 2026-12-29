@@ -19,17 +19,16 @@
 | **Used for SFT** | 939,344 prompts | [T3 p. 12] |
 | **Used for DPO** | 425,145 prompts available; mixes below | [T3 p. 12] |
 | **Persona prompts** | Synthetic math, code and instruction-following prompts, written by GPT-4o from ~250K personas | [T3 p. 13] |
-| **Decontamination** | 8-gram matching; a test item matches if more than 50% of its tokens overlap one training item | [T3 p. 14] |
-| **Threshold** | A dataset is contaminated if it overlaps more than 2% of any evaluation | [T3 p. 14] |
+| **Decontamination** | 8-gram matching. A test item matches if more than 50% of its tokens overlap one training item; a dataset is contaminated if it overlaps more than 2% of any evaluation | [T3 p. 14] |
 
 <!-- lookup: recipes, sft-data, synthetic-data, contamination -->
 
 **In the course**
 
-- *Post-training recipes:* [Chapter 3, “Canonical Training Recipes”](https://rlhfbook.com/c/03-training-overview#canonical-training-recipes) · [Lecture 1 slide 44](https://rlhfbook.com/teach/course/lec1-chap1-3/#44) · [video 31:40](https://www.youtube.com/watch?v=o6l6tJQgUg4&t=1900)
-- *SFT data and prompt budgets:* [Chapter 4, “Best Practices for Instruction Tuning”](https://rlhfbook.com/c/04-instruction-tuning#best-practices-for-instruction-tuning) · [Lecture 2 slide 25](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#25) · [video 14:40](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=880)
-- *Synthetic data:* [Chapter 12, “The Roles of Synthetic Data”](https://rlhfbook.com/c/12-synthetic-data#the-roles-of-synthetic-data) · [Lecture 7 slide 7](https://rlhfbook.com/teach/course/lec7-chap12-synthetic-data/#7) · [video 4:21](https://www.youtube.com/watch?v=6nyJ8y8ghsE&t=261)
-- *Contamination:* [Chapter 16, “Contamination”](https://rlhfbook.com/c/16-evaluation#contamination) · [Lecture 12 slide 32](https://rlhfbook.com/teach/course/lec12-chap16-evals/#32) · [video 27:02](https://www.youtube.com/watch?v=dFafQmClYq4&t=1622)
+- *Post-training recipes:* [Ch. 3](https://rlhfbook.com/c/03-training-overview#canonical-training-recipes) · [Lec 1 slide 44](https://rlhfbook.com/teach/course/lec1-chap1-3/#44) · [video 31:40](https://www.youtube.com/watch?v=o6l6tJQgUg4&t=1900)
+- *SFT data and prompt budgets:* [Ch. 4](https://rlhfbook.com/c/04-instruction-tuning#best-practices-for-instruction-tuning) · [Lec 2 slide 25](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#25) · [video 14:40](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=880)
+- *Synthetic data:* [Ch. 12](https://rlhfbook.com/c/12-synthetic-data#the-roles-of-synthetic-data) · [Lec 7 slide 7](https://rlhfbook.com/teach/course/lec7-chap12-synthetic-data/#7) · [video 4:21](https://www.youtube.com/watch?v=6nyJ8y8ghsE&t=261)
+- *Contamination:* [Ch. 16](https://rlhfbook.com/c/16-evaluation#contamination) · [Lec 12 slide 32](https://rlhfbook.com/teach/course/lec12-chap16-evals/#32) · [video 27:02](https://www.youtube.com/watch?v=dFafQmClYq4&t=1622)
 
 <!-- /lookup -->
 
@@ -49,7 +48,7 @@
 
 **In the course**
 
-- *Instruction tuning (SFT):* [Chapter 4](https://rlhfbook.com/c/04-instruction-tuning) · [Lecture 2 slide 6](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#6) · [video 4:20](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=260) · [code](../../code/instruction_tuning/README.md)
+- *Instruction tuning (SFT):* [Ch. 4](https://rlhfbook.com/c/04-instruction-tuning) · [Lec 2 slide 6](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#6) · [video 4:20](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=260) · [code](../../code/instruction_tuning/README.md)
 
 <!-- /lookup -->
 
@@ -68,7 +67,7 @@
 | **Batch size** | 128 | 128 | 256 | [T3 p. 28], [T3 p. 47] |
 | **β** | 5 | 5 | 5 | [T3 p. 28], [T3 p. 47] |
 | **Epochs** | 1 | 1 | 1 | [T3 p. 28], [T3 p. 47] |
-| **Compute** | 10 h, 8 H100 | 19 h, 64 H100 | | [T3 p. 27] |
+| **Compute** | 10 h, 8 H100 | 19 h, 64 H100 | – | [T3 p. 27] |
 
 - Also tried: DPO, SimPO [T3 p. 27] and PPO. PPO scored about the same or slightly lower, at 28 hours on two nodes against 4 on one [T3 p. 29]
 - More unique prompts helped [T3 p. 23]; extra pairs from the same prompts did not [T3 p. 24]
@@ -77,12 +76,12 @@
 
 **In the course**
 
-- *DPO:* [Chapter 8, “How DPO Works”](https://rlhfbook.com/c/08-direct-alignment#how-dpo-works) · [Lecture 6 slide 36](https://rlhfbook.com/teach/course/lec6-chap8-dpo/#36) · [video 24:17](https://www.youtube.com/watch?v=6g6b4gvO-y0&t=1457) · [code](../../code/direct_alignment/README.md)
-- *Preference data:* [Chapter 11, “Collecting Preference Data”](https://rlhfbook.com/c/11-preference-data#collecting-preference-data) · [Lecture 8 slide 23](https://rlhfbook.com/teach/course/lec8-chap10-11-preferences/#23) · [video 20:22](https://www.youtube.com/watch?v=Y2tv5vuaxFs&t=1222)
-- *On-policy synthetic preferences:* [Chapter 8, “DAAs with Synthetic Preference Data”](https://rlhfbook.com/c/08-direct-alignment#daas-with-synthetic-preference-data) · [Lecture 6 slide 47](https://rlhfbook.com/teach/course/lec6-chap8-dpo/#47) · [video 36:52](https://www.youtube.com/watch?v=6g6b4gvO-y0&t=2212)
-- *AI feedback (RLAIF):* [Chapter 12, “AI Feedback”](https://rlhfbook.com/c/12-synthetic-data#ai-feedback) · [Lecture 7 slide 37](https://rlhfbook.com/teach/course/lec7-chap12-synthetic-data/#37) · [video 37:56](https://www.youtube.com/watch?v=6nyJ8y8ghsE&t=2276)
-- *Precise instruction following:* [Chapter 11, “Structured Preference Data”](https://rlhfbook.com/c/11-preference-data#structured-preference-data) · [Lecture 8 slide 32](https://rlhfbook.com/teach/course/lec8-chap10-11-preferences/#32) · [video 25:56](https://www.youtube.com/watch?v=Y2tv5vuaxFs&t=1556)
-- *DPO compared with RL:* [Chapter 8, “DAAs vs. RL: Online vs. Offline Data”](https://rlhfbook.com/c/08-direct-alignment#daas-vs.-rl-online-vs.-offline-data) · [Lecture 6 slide 48](https://rlhfbook.com/teach/course/lec6-chap8-dpo/#48)
+- *DPO:* [Ch. 8](https://rlhfbook.com/c/08-direct-alignment#how-dpo-works) · [Lec 6 slide 36](https://rlhfbook.com/teach/course/lec6-chap8-dpo/#36) · [video 24:17](https://www.youtube.com/watch?v=6g6b4gvO-y0&t=1457) · [code](../../code/direct_alignment/README.md)
+- *Preference data:* [Ch. 11](https://rlhfbook.com/c/11-preference-data#collecting-preference-data) · [Lec 8 slide 23](https://rlhfbook.com/teach/course/lec8-chap10-11-preferences/#23) · [video 20:22](https://www.youtube.com/watch?v=Y2tv5vuaxFs&t=1222)
+- *On-policy synthetic preferences:* [Ch. 8](https://rlhfbook.com/c/08-direct-alignment#daas-with-synthetic-preference-data) · [Lec 6 slide 47](https://rlhfbook.com/teach/course/lec6-chap8-dpo/#47) · [video 36:52](https://www.youtube.com/watch?v=6g6b4gvO-y0&t=2212)
+- *AI feedback (RLAIF):* [Ch. 12](https://rlhfbook.com/c/12-synthetic-data#ai-feedback) · [Lec 7 slide 37](https://rlhfbook.com/teach/course/lec7-chap12-synthetic-data/#37) · [video 37:56](https://www.youtube.com/watch?v=6nyJ8y8ghsE&t=2276)
+- *Precise instruction following:* [Ch. 11](https://rlhfbook.com/c/11-preference-data#structured-preference-data) · [Lec 8 slide 32](https://rlhfbook.com/teach/course/lec8-chap10-11-preferences/#32) · [video 25:56](https://www.youtube.com/watch?v=Y2tv5vuaxFs&t=1556)
+- *DPO compared with RL:* [Ch. 8](https://rlhfbook.com/c/08-direct-alignment#daas-vs.-rl-online-vs.-offline-data) · [Lec 6 slide 48](https://rlhfbook.com/teach/course/lec6-chap8-dpo/#48)
 
 <!-- /lookup -->
 
@@ -94,8 +93,7 @@
 | **Data, 405B** | MATH only | [T3 p. 47] |
 | **Reward** | 10 if verified correct, otherwise 0 | [T3 p. 31] |
 | **Algorithm** | PPO with a KL penalty | [T3 p. 31] |
-| **Value model** | Started from a reward model | [T3 p. 32] |
-| **Value model, 405B** | 8B in size | [T3 p. 46] |
+| **Value model** | Started from a reward model; for 405B, 8B in size | [T3 p. 32], [T3 p. 46] |
 | **Discount, GAE λ, clip** | 1.0, 0.95, 0.2 | [T3 p. 29] |
 
 | | 8B | 70B | 405B | Source |
@@ -116,32 +114,32 @@
 
 **In the course**
 
-- *RL with verifiable rewards (RLVR):* [Chapter 7, “The Role of RLVR”](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lecture 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
-- *PPO:* [Chapter 6, “Proximal Policy Optimization (PPO)”](https://rlhfbook.com/c/06-policy-gradients#proximal-policy-optimization-ppo) · [Lecture 3 slide 56](https://rlhfbook.com/teach/course/lec3-chap6-p1/#56) · [video 34:10](https://www.youtube.com/watch?v=K_Sj_-1BUMM&t=2050) · [code](../../code/policy_gradients/README.md)
-- *Value function:* [Chapter 6, “Value Functions and PPO”](https://rlhfbook.com/c/06-policy-gradients#value-functions-and-ppo) · [Lecture 4 slide 30](https://rlhfbook.com/teach/course/lec4-chap6-p2/#30) · [video 27:41](https://www.youtube.com/watch?v=i-AIMpZHgeg&t=1661)
-- *KL penalty in RLVR:* [Chapter 6, “Double Regularization”](https://rlhfbook.com/c/06-policy-gradients#double-regularization) · [Q&A 3 slide 7](https://rlhfbook.com/teach/course/qa-03/#7) · [video 4:17](https://www.youtube.com/watch?v=6StK9ttLNbQ&t=257)
-- *Over-optimization:* [Chapter 14](https://rlhfbook.com/c/14-over-optimization) · [Lecture 9 slide 9](https://rlhfbook.com/teach/course/lec9-chap14-appb-overoptimization/#9) · [video 4:20](https://www.youtube.com/watch?v=y04JhXpiI4s&t=260)
-- *Asynchronous RL:* [Chapter 6, “Asynchronous RL Systems”](https://rlhfbook.com/c/06-policy-gradients#asynchronous-rl-systems) · [Lecture 4 slide 47](https://rlhfbook.com/teach/course/lec4-chap6-p2/#47) · [video 21:08](https://www.youtube.com/watch?v=viFNbE11cK8&t=1268)
+- *RL with verifiable rewards (RLVR):* [Ch. 7](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lec 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
+- *PPO:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#proximal-policy-optimization-ppo) · [Lec 3 slide 56](https://rlhfbook.com/teach/course/lec3-chap6-p1/#56) · [video 34:10](https://www.youtube.com/watch?v=K_Sj_-1BUMM&t=2050) · [code](../../code/policy_gradients/README.md)
+- *Value function:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#value-functions-and-ppo) · [Lec 4 slide 30](https://rlhfbook.com/teach/course/lec4-chap6-p2/#30) · [video 27:41](https://www.youtube.com/watch?v=i-AIMpZHgeg&t=1661)
+- *KL penalty in RLVR:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#double-regularization) · [Q&A 3 slide 7](https://rlhfbook.com/teach/course/qa-03/#7) · [video 4:17](https://www.youtube.com/watch?v=6StK9ttLNbQ&t=257)
+- *Over-optimization:* [Ch. 14](https://rlhfbook.com/c/14-over-optimization) · [Lec 9 slide 9](https://rlhfbook.com/teach/course/lec9-chap14-appb-overoptimization/#9) · [video 4:20](https://www.youtube.com/watch?v=y04JhXpiI4s&t=260)
+- *Asynchronous RL:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#asynchronous-rl-systems) · [Lec 4 slide 47](https://rlhfbook.com/teach/course/lec4-chap6-p2/#47) · [video 21:08](https://www.youtube.com/watch?v=viFNbE11cK8&t=1268)
 
 <!-- /lookup -->
 
 ## Results by stage
 
 <!-- scoreboard: 0 -->
-Tülu 3 405B; no thinking mode; higher is better on every row. Change from the previous column in brackets. [T3 p. 8]
+Tülu 3 405B; no thinking mode; higher is better on every row. The figure adds the change from the previous column. [T3 p. 8]
 
 | Benchmark | SFT | DPO | RLVR |
 |---|---|---|---|
-| MMLU | 84.4 | 86.6 (+2.2) | 87.0 (+0.4) |
-| PopQA | 55.7 | 55.4 (−0.3) | 55.5 (+0.1) |
-| BigBenchHard | 88.0 | 88.8 (+0.8) | 88.6 (−0.2) |
-| MATH | 63.4 | 59.9 (−3.5) | 67.3 (+7.4) |
-| GSM8K | 93.6 | 94.2 (+0.6) | 95.5 (+1.3) |
-| HumanEval | 95.7 | 97.2 (+1.5) | 95.9 (−1.3) |
-| HumanEval+ | 93.3 | 93.9 (+0.6) | 92.9 (−1.0) |
-| IFEval | 82.4 | 85.0 (+2.6) | 86.0 (+1.0) |
-| AlpacaEval 2 | 30.4 | 49.8 (+19.4) | 51.4 (+1.6) |
-| Safety | 87.7 | 85.5 (−2.2) | 86.7 (+1.2) |
+| MMLU | 84.4 | 86.6 | 87.0 |
+| PopQA | 55.7 | 55.4 | 55.5 |
+| BigBenchHard | 88.0 | 88.8 | 88.6 |
+| MATH | 63.4 | 59.9 | 67.3 |
+| GSM8K | 93.6 | 94.2 | 95.5 |
+| HumanEval | 95.7 | 97.2 | 95.9 |
+| HumanEval+ | 93.3 | 93.9 | 92.9 |
+| IFEval | 82.4 | 85.0 | 86.0 |
+| AlpacaEval 2 | 30.4 | 49.8 | 51.4 |
+| Safety | 87.7 | 85.5 | 86.7 |
 
 ![Score after each stage](figures/tulu3/scoreboard-0.png)
 <!-- /scoreboard -->
@@ -150,8 +148,8 @@ Tülu 3 405B; no thinking mode; higher is better on every row. Change from the p
 
 **In the course**
 
-- *Chat style and chat evaluations:* [Appendix B, “The Chattiness Balance”](https://rlhfbook.com/c/appendix-b-style#the-chattiness-balance) · [Lecture 9 slide 21](https://rlhfbook.com/teach/course/lec9-chap14-appb-overoptimization/#21) · [video 17:23](https://www.youtube.com/watch?v=y04JhXpiI4s&t=1043)
-- *Evaluation variance:* [Appendix C, “Evaluation Variance”](https://rlhfbook.com/c/appendix-c-practical#evaluation-variance) · [Lecture 12 slide 27](https://rlhfbook.com/teach/course/lec12-chap16-evals/#27) · [video 21:33](https://www.youtube.com/watch?v=dFafQmClYq4&t=1293)
+- *Chat style and chat evaluations:* [Appendix B](https://rlhfbook.com/c/appendix-b-style#the-chattiness-balance) · [Lec 9 slide 21](https://rlhfbook.com/teach/course/lec9-chap14-appb-overoptimization/#21) · [video 17:23](https://www.youtube.com/watch?v=y04JhXpiI4s&t=1043)
+- *Evaluation variance:* [Appendix C](https://rlhfbook.com/c/appendix-c-practical#evaluation-variance) · [Lec 12 slide 27](https://rlhfbook.com/teach/course/lec12-chap16-evals/#27) · [video 21:33](https://www.youtube.com/watch?v=dFafQmClYq4&t=1293)
 
 <!-- /lookup -->
 
@@ -162,6 +160,9 @@ Tülu 3 405B; no thinking mode; higher is better on every row. Change from the p
 ## Where the course mentions it
 
 <!-- mentions -->
+
+<details markdown="1">
+<summary>Every mention by name (book 24, slides 28, recordings 16)</summary>
 
 **Book**
 
@@ -203,6 +204,8 @@ Tülu 3 405B; no thinking mode; higher is better on every row. Change from the p
 - From Academic Research to a Frontier LLM: A Case Study in DPO: [17:18](https://www.youtube.com/watch?v=rhA7pLVt4E0&t=1038) · [19:46](https://www.youtube.com/watch?v=rhA7pLVt4E0&t=1186) · [21:47](https://www.youtube.com/watch?v=rhA7pLVt4E0&t=1307) · [29:00](https://www.youtube.com/watch?v=rhA7pLVt4E0&t=1740) · [46:07](https://www.youtube.com/watch?v=rhA7pLVt4E0&t=2767)
 - The State of Frontier Post-Training Recipes: [19:44](https://www.youtube.com/watch?v=sbXEPxIazqY&t=1184)
 - Experimenting with Reinforcement Learning with Verifiable Rewards (RLVR): [10:07](https://www.youtube.com/watch?v=zYeIqzULzr0&t=607) · [21:30](https://www.youtube.com/watch?v=zYeIqzULzr0&t=1290) · [36:50](https://www.youtube.com/watch?v=zYeIqzULzr0&t=2210)
+
+</details>
 
 <!-- /mentions -->
 

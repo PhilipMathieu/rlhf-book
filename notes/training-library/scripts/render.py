@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Fill the generated parts of the factsheets and the library index.
 
-    uv run python notes/paper-curricula/scripts/render.py [<slug> ...]
+    uv run python notes/training-library/scripts/render.py [<slug> ...]
 
 With no slug, renders every factsheet. Always refreshes the README. Generated:
 
@@ -23,13 +23,18 @@ import textwrap
 import common as c
 
 
-def links(topic: str) -> str:
+def links(topic: str, short: bool = False) -> str:
+    """Book section, slide, recording and code; short leaves out the section title."""
     t = c.course_index()[topic]
     chapter, heading = t["book"]
     deck, title = t["slides"]
-    section = f", “{heading.replace(chr(34), '')}”" if heading else ""
-    out = [f"[{c.chapter_name(chapter)}{section}]({c.book_url(chapter, heading)})",
-           f"[{c.deck_name(deck)} slide {c.slide_numbers(deck)[title]}]({c.slide_url(deck, title)})"]
+    book, talk = c.chapter_name(chapter), c.deck_name(deck)
+    if short:
+        book, talk = book.replace("Chapter", "Ch."), talk.replace("Lecture", "Lec")
+    elif heading:
+        book += f", “{heading.replace(chr(34), '')}”"
+    out = [f"[{book}]({c.book_url(chapter, heading)})",
+           f"[{talk} slide {c.slide_numbers(deck)[title]}]({c.slide_url(deck, title)})"]
     if t["video"]:
         out.append(f"[video {t['video'][1]}]({c.video_url(*t['video'])})")
     if t.get("code"):
@@ -42,11 +47,11 @@ def topics_in(marker: str) -> list[str]:
 
 
 def lookup(marker: str) -> str:
-    return "\n**In the course**\n\n" + "\n".join(f"- *{c.course_index()[t]['title']}:* {links(t)}" for t in topics_in(marker)) + "\n\n"
+    return "\n**In the course**\n\n" + "\n".join(f"- *{c.course_index()[t]['title']}:* {links(t, short=True)}" for t in topics_in(marker)) + "\n\n"
 
 
 def mentions(data: dict) -> str:
-    """Links only: every section, slide and recording that names the model, one line per source."""
+    """Links only: every section, slide and recording that names the model, one line per source, folded."""
     book, slides, said = {}, {}, {}
     for h in c.direct_mentions(data):
         stem, head = h["file"].rsplit("/", 1)[-1].removesuffix(".md"), h["heading"]
@@ -60,8 +65,13 @@ def mentions(data: dict) -> str:
         for t in c.spoken_mentions(v, data):
             said.setdefault(v["title"].split("|")[0].strip(), {})[f"[{t // 60}:{t % 60:02d}]({v['url']}&t={t})"] = None
     slides = dict(sorted(slides.items(), key=lambda s: (not s[0].startswith("Lec"), s[0].split()[0], int(s[0].split()[1]))))
-    return "\n" + "\n".join(f"**{kind}**\n\n" + "\n".join(f"- {src}: {' · '.join(where)}" for src, where in group.items()) + "\n"
-                            for kind, group in (("Book", book), ("Slides", slides), ("Recordings", said)) if group) + "\n"
+    groups = [(kind, group) for kind, group in (("Book", book), ("Slides", slides), ("Recordings", said)) if group]
+    if not groups:
+        return "\nNo mentions found.\n\n"
+    counts = ", ".join(f"{kind.lower()} {sum(map(len, group.values()))}" for kind, group in groups)
+    body = "\n".join(f"**{kind}**\n\n" + "\n".join(f"- {src}: {' · '.join(where)}" for src, where in group.items()) + "\n"
+                     for kind, group in groups)
+    return f'\n<details markdown="1">\n<summary>Every mention by name ({counts})</summary>\n\n{body}\n</details>\n\n'
 
 
 def delta(values: list, j: int) -> float | None:
@@ -70,21 +80,25 @@ def delta(values: list, j: int) -> float | None:
     return round(values[j] - values[j - 1], 2)
 
 
-def cell(values: list, j: int) -> str:
-    if values[j] is None:
+def score(value: float | None) -> str:
+    if value is None:
         return "–"
+    return f"{value:.1f}" if round(value, 1) == value else f"{value:g}"
+
+
+def cell(values: list, j: int) -> str:
+    """A score and its change from the previous column, for the figure."""
     d = delta(values, j)
-    shown = f"{values[j]:.1f}" if round(values[j], 1) == values[j] else f"{values[j]:g}"
-    return shown + (f" ({d:+.1f})".replace("-", "−") if d is not None else "")
+    return score(values[j]) + (f" ({d:+.1f})".replace("-", "−") if d is not None else "")
 
 
 def scoreboard(slug: str, i: int, data: dict) -> str:
     board = data["scoreboards"][i]
     names = [s["name"] for s in board["stages"]]
     where = ", ".join(dict.fromkeys(f"[{s['source']} p. {s['page']}]" for s in board["stages"]))
-    lines = [f"{board['variant']}; {board['eval_mode']}. Change from the previous column in brackets. {where}",
+    lines = [f"{board['variant']}; {board['eval_mode']}. The figure adds the change from the previous column. {where}",
              "", "| Benchmark | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
-    lines += [f"| {r['name']} | " + " | ".join(cell(r["values"], j) for j in range(len(names))) + " |"
+    lines += [f"| {r['name']} | " + " | ".join(map(score, r["values"])) + " |"
               for r in board["rows"]]
     return "\n".join([*lines, "", f"![{board['title']}](figures/{slug}/scoreboard-{i}.png)", ""])
 

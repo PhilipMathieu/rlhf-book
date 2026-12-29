@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 """Fetch a paper and cross-reference it against the whole course.
 
-    uv run python notes/paper-curricula/scripts/ingest.py <arxiv-url> --slug tulu3 \
+    uv run python notes/training-library/scripts/ingest.py <arxiv-url> --slug tulu3 \
         [--alias "Tulu 3"] [--with C1=2512.13607] [--page CARD=https://...]
-    uv run python notes/paper-curricula/scripts/ingest.py --refetch tulu3
+    uv run python notes/training-library/scripts/ingest.py --refetch tulu3
 
 --with    another paper the note is *about* (an earlier version of the model)
 --context a paper needed only for background (base-model report)

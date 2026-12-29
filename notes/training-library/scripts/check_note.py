@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 """Check factsheets for typos, wrong page links and broken course links.
 
-    uv run python notes/paper-curricula/scripts/check_note.py [<slug> ...]
-    uv run python notes/paper-curricula/scripts/check_note.py --show <slug>
-    uv run python notes/paper-curricula/scripts/check_note.py --live
+    uv run python notes/training-library/scripts/check_note.py [<slug> ...]
+    uv run python notes/training-library/scripts/check_note.py --show <slug>
+    uv run python notes/training-library/scripts/check_note.py --live
 
 Every row, bullet or paragraph with a number links its page, as [T3 p. 17], and
 each number must be on a page it links. --show prints each line beside the best
@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import base64
 import html
+import math
 import re
 import sys
 import urllib.request
@@ -27,6 +28,11 @@ REQUIRED = ["Not reported", "Where the course mentions it"]
 FIELDS = ["Paper", "Paper date", "From", "Base model", "Sizes", "Recipe"]
 SCALE = {"": 1, "k": 1e3, "m": 1e6, "b": 1e9, "t": 1e12}
 NUMBER = re.compile(r"(?<![a-z\d.])(\d+(?:,\d{3})*(?:\.\d+)?)([kmbt])?(?![a-z\d])")
+SCI = re.compile(  # 3e-6, 3 × 10−6, 1e6, 3 × 10^6; 3 × 106 is not read as a power
+    r"(?<![a-z\d.])(\d+(?:\.\d+)?) ?(?:(?:e|[×x*] ?10 ?\^?) ?[-−](\d+)(?!\d)|(?:e|[×x*] ?10 ?\^) ?\+?(\d+)(?![a-z\d]))")
+BARE_POWER = re.compile(r"(?<![a-z\d.])(\d+(?:\.\d+)?) ?(?:e|[×x*] ?10)(?![a-z\d]| ?\^| ?[-−+]\d)")  # exponent lost
+SUPERSCRIPT = re.compile(r"(?<=10)[⁺⁻]?[⁰¹²³⁴-⁹]+")
+EXPONENTS = re.compile(r"^[ \t]*[-−]\d{1,2}(?:[ \t]+[-−]\d{1,2})*[ \t]*$", re.M)  # a line of them
 NAMES = re.compile(  # digits that are part of a name
     r"\b(?:stages?|tables?|figures?|aime|alpacaeval|arenahard v|terminal-bench|terminus"
     r"|cascade|t[uü]lu|qwen|llama|nemotron|olmo|glm|gpt|claude|gemini|deepseek|kimi)[ -]?[a-z]?\d[\d.]*(?:(?:,| and) \d+)*"
@@ -43,19 +49,53 @@ def blocks(text: str):
             yield block
 
 
+def plain(text: str) -> str:
+    """Folded text, with 10⁶ as 10^6 so that it does not become 106."""
+    return c.fold(SUPERSCRIPT.sub(lambda m: "^" + m[0], text))
+
+
+def power(m: re.Match) -> float:
+    return float(f"{m[1]}e-{m[2]}" if m[2] else f"{m[1]}e{m[3]}")
+
+
+def powers(text: str) -> set[float]:
+    """0.000003 for each 3e-6. PDF text often puts the exponents of a table row on
+    their own line just above it; each belongs to the number that ends below it.
+    With one exponent per number they pair in order; otherwise only a clear match counts."""
+    text = plain(text)
+    found = {power(m) for m in SCI.finditer(text)}
+    lines = [line for line in text.splitlines() if line.strip()]
+    for above, line in zip(lines, lines[1:]):
+        if EXPONENTS.match(above):
+            raised = [(m.start(), m[1]) for m in re.finditer(r"[-−](\d+)", above)]
+            bare = list(BARE_POWER.finditer(line))
+            near = [(m, r) for m in bare for r in raised if abs(r[0] - m.end()) <= 3]
+            if len(raised) == len(bare):
+                near = [pair for pair in zip(bare, raised) if pair in near]
+            for m, r in near:
+                if sum(m is a or r is b for a, b in near) == 1:  # neither has another candidate
+                    found.add(float(f"{m[1]}e-{r[1]}"))
+    return found
+
+
 def values(text: str) -> set[float]:
-    text = c.fold(text)
+    """Ordinary numbers; the digits of a power of ten do not count on their own."""
+    text = BARE_POWER.sub(" ", SCI.sub(" ", EXPONENTS.sub(" ", plain(text))))
     found = {float(n.replace(",", "")) * SCALE[u] for n, u in NUMBER.findall(text)}
     return found | {float(n) for n in re.findall(r"\d+(?:\.\d+)?", text.replace(",", ""))}
 
 
 def missing_numbers(claim: str, evidence: str) -> list[str]:
-    have, bad = values(evidence), []
-    claim = c.fold(claim)
+    have, bad = values(evidence) | powers(evidence), []  # 3e-6 and 0.000003 are the same value
+    claim = plain(claim)
+    for m in SCI.finditer(claim):
+        if not any(math.isclose(v, power(m)) for v in have):
+            bad.append(m[0])
+    claim = SCI.sub(" ", claim)
     for m in NUMBER.finditer(claim):
         value = float(m[1].replace(",", "")) * SCALE[m[2] or ""]
         slack = 0.5 * SCALE[m[2]] * (0.1 if "." in m[1] else 1) if m[2] else 0
-        if not any(abs(v - value) <= slack for v in have):
+        if not any(abs(v - value) <= slack or math.isclose(v, value) for v in have):
             bad.append(m[0].upper())
     return bad
 
@@ -145,6 +185,11 @@ def show(slug: str) -> None:
             print(f"  [{key} p. {n}] ...{' '.join(words[best:best + 60])}...")
 
 
+def course_urls(text: str) -> list[str]:
+    """Course links in Markdown: [text](url), <url> or bare."""
+    return [u.rstrip(".,;:*") for u in re.findall(rf"{re.escape(c.SITE)}/[^\s()\[\]<>|\"]+", text)]
+
+
 def live() -> list[str]:
     """Compare every course link with the published site."""
     errs, cache = [], {}
@@ -166,6 +211,19 @@ def live() -> list[str]:
                 targets.add(("book", stem, None if h["heading"] == "(top)" else h["heading"]))
             elif h["file"].startswith("teach/") and h["heading"] in c.slide_numbers(stem):
                 targets.add(("slides", stem, h["heading"]))
+    # Course links typed into a factsheet, outside the generated blocks
+    typed = {u for slug in c.slugs() for block in blocks((c.NOTES / f"{slug}.md").read_text(encoding="utf-8"))
+             for u in course_urls(block)}
+    for link in sorted(typed):
+        url, _, anchor = link.partition("#")
+        try:
+            body = page(url)
+        except OSError as e:
+            errs.append(f"{link}: {e}")
+            continue
+        slide = f'data-index="{int(anchor) - 1}"' if anchor.isdigit() else f'id="{html.escape(anchor)}"'
+        if anchor and slide not in body:
+            errs.append(f"{url} has no #{anchor}")
     for kind, stem, heading in sorted(targets, key=str):
         try:
             if kind == "book":
@@ -181,7 +239,7 @@ def live() -> list[str]:
                     errs.append(f"{url}#{n} is not {heading!r}" + (f"; it is now slide {now[0]}" if now else ""))
         except OSError as e:
             errs.append(f"{stem}: {e}")
-    print(f"checked {len(targets)} course links on {len(cache)} pages")
+    print(f"checked {len(targets)} course links and {len(typed)} typed by hand, on {len(cache)} pages")
     return errs
 
 

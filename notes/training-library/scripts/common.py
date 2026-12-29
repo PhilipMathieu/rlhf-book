@@ -113,7 +113,7 @@ def pages(slug: str, key: str) -> dict[int, str]:
     if not path.is_file():
         raise FileNotFoundError(
             f"{path.relative_to(REPO)} is missing; run: "
-            f"uv run python notes/paper-curricula/scripts/ingest.py --refetch {slug}"
+            f"uv run python notes/training-library/scripts/ingest.py --refetch {slug}"
         )
     parts = PAGE_RE.split(path.read_text(encoding="utf-8"))
     return {int(parts[i]): parts[i + 1] for i in range(1, len(parts), 2)}
@@ -212,7 +212,10 @@ def paper_bib_keys(data: dict) -> set[str]:
 
 def alias_pattern(data: dict) -> str:
     """Any name of the model, but not a later version: GLM-5 is not GLM-5.2."""
-    names = [r"[\s-]*".join(map(re.escape, re.split(r"[\s-]+", fold(a)))) for a in data["aliases"]]
+    names = [r"[\s-]*".join(map(re.escape, re.split(r"[\s-]+", fold(a.strip())))) for a in data["aliases"]
+             if any(ch.isalnum() for ch in a)]
+    if not names:
+        return r"(?!)"  # no name to look for: match nothing
     return rf"(?<![a-z0-9])(?:{'|'.join(names)})(?![a-z0-9]|[.]\d)"
 
 
