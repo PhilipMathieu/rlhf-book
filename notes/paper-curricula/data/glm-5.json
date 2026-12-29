@@ -1,0 +1,37 @@
+{
+  "slug": "glm-5",
+  "aliases": [
+    "GLM-5",
+    "GLM 5",
+    "GLM5"
+  ],
+  "sources": {
+    "G5": {
+      "role": "paper",
+      "arxiv": "2602.15763",
+      "version": "v2",
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+      "published": "2026-02-17"
+    },
+    "G45": {
+      "role": "context",
+      "arxiv": "2508.06471",
+      "version": "v1",
+      "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+      "published": "2025-08-08"
+    },
+    "RING": {
+      "role": "context",
+      "arxiv": "2510.18855",
+      "version": "v2",
+      "title": "Every Step Evolves: Scaling Reinforcement Learning for Trillion-Scale Thinking Model",
+      "published": "2025-10-21"
+    },
+    "CARD": {
+      "role": "page",
+      "url": "https://huggingface.co/zai-org/GLM-5/raw/main/README.md",
+      "retrieved": "2026-12-29"
+    }
+  },
+  "scoreboards": []
+}
