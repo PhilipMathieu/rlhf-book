@@ -1,3 +1,5 @@
-# Generated output — regenerate, don't commit (fork-only notes)
-figures/
+# Downloaded paper text (copyright; refetch with scripts/ingest.py --refetch)
+sources/
+# Generated HTML exports
 html/
+__pycache__/

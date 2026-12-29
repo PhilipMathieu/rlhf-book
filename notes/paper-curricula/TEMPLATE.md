@@ -1,61 +1,54 @@
-# <Paper short name> — Training Curriculum
+# <Model...>
 
-- **Paper:** <title> ([arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX))
-- **Model(s):** <base model(s) and sizes>
-- **Date read:** YYYY-MM-DD
-- **One-line summary of the curriculum:** e.g. "SFT → RM → PPO, no DPO"
+| | |
+|---|---|
+| **Paper** | [<title...>](<arXiv link with version...>) (KEY) |
+| **Also** | <other sources, each with its key in brackets...> |
+| **Paper date** | <YYYY-MM...> |
+| **From** | <organization...> [KEY p. 1] |
+| **Base model** | <...> |
+| **Sizes** | <...> |
+| **Recipe** | <SFT → DPO → RLVR...> |
+| **Released** | <models, data, code...> |
 
-## Pipeline overview
+## Order of stages
 
-Ordered list of stages, each with a one-line "what actually happened".
+<Only if the paper explains the order; otherwise delete this section...>
 
-1. **Stage name** (e.g. mid-training / SFT / RM / preference optimization / RLVR)
-   - What was done, at what scale, with what data. Verbatim hyperparameters
-     with section/page pointers.
+<!-- lookup: recipes, stage-order -->
+<!-- /lookup -->
 
-## Stage → course cross-links
+## Stage 1: <name...>
 
-| Stage | Book chapter(s) | Lecture(s) | Notes |
-|---|---|---|---|
-| | | `teach/course/lec*.md` | what the lecture covers vs. what the paper did differently |
+<One section per stage. Use these rows when the paper gives them, in this order:
+Data, Filtering, Reward (or Labels, Teachers), Algorithm, KL, then settings and
+compute. Add columns when settings differ by model size. Then short bullets for
+ablations and choices worth finding again...>
 
-## What's standard vs. novel
+| | Value | Source |
+|---|---|---|
+| **Data** | <...> | [KEY p. 1] |
+| **Algorithm** | <...> | [KEY p. 1] |
 
-Which parts follow the book's "standard" recipe and which diverge — this is
-usually the interesting part for course material.
+<!-- lookup: sft, sft-data -->
+<!-- /lookup -->
 
-## Stage scoreboard
+## Results by stage
 
-What each stage gained and what it broke, per benchmark, if the paper reports
-per-stage (or per-checkpoint) results. Rows are benchmarks, columns are
-stages, cells are score with delta vs. the previous column.
+<If the paper has none: delete the two marker lines, say so in one line, and
+give final scores against the predecessor or base...>
 
-| Benchmark | After SFT | After stage 2 | After stage 3 |
-|---|---|---|---|
-| | | | |
+<!-- scoreboard: 0 -->
+<!-- /scoreboard -->
 
-Generated heatmap (regenerate with `scripts/<paper>_figures.py`):
+## Not reported
 
-![Stage scoreboard heatmap](figures/<paper>/scoreboard.png)
+- <what someone would look for and not find...>
 
-## Gaps and contradictions
+## Where the course mentions it
 
-Where the paper disagrees with itself (text vs. table hyperparameters),
-where released data disagrees with the paper, and what is simply not
-reported. Record which source this note trusts. Distinct from open
-questions: these are things the paper *said*, inconsistently.
+<!-- mentions -->
+<!-- /mentions -->
 
-## Open questions / follow-ups
-
-- ...
-
-## Figures
-
-List of generated figures for this paper and the script that makes them:
-
-- `figures/<paper>/scoreboard.png` (+ `.plotly.html`) — from
-  `scripts/<paper>_figures.py`
-
-## Scratch
-
-Scripts and one-off explorations related to this paper: (list them)
+<!-- sources -->
+<!-- /sources -->
