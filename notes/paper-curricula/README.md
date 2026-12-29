@@ -18,7 +18,7 @@ in `teach/course/`.
 
 | Paper | Pipeline stages | Where it lands in the course |
 |---|---|---|
-| _(none yet)_ | | |
+| [Nemotron-Cascade](nemotron-cascade.md) | Giant SFT (26.6M ex.) → IF RL → multi-domain RL → on-policy distillation (MOPD) → RLHF → long-context RL → code RL → SWE RL | `lec5-chap7.md` (Nano sequel, RLVR curricula), `lec7-chap12-synthetic-data.md` (MOPD ≡ lecture's OPD Part 2), `lec9`/`lec10` (IF-damage ↔ over-optimization, KL), `lec12` (per-stage scoreboard); no DPO — contrast for `lec6` |
 
 Add one row per paper as you start it. Keep the lecture references as paths
 (e.g. `teach/course/lec3-chap6-p1.md`) so renames are easy to fix here rather
@@ -37,7 +37,7 @@ precedent).
 | 2 | `lec2-chap4-5-9.md` | 4, 5, 9 | Instruction tuning, reward models, RLAIF |
 | 3 | `lec3-chap6-p1.md` | 6 (pt 1) | Policy gradients fundamentals |
 | 4 | `lec4-chap6-p2.md` | 6 (pt 2) | Policy gradients practice |
-| 5 | `lec5-chap7.md` | 7 | Reward model training (RLHF recipe) |
+| 5 | `lec5-chap7.md` | 7 | The rise of reasoning models (RLVR pipelines; covers Nemotron 3 Nano) |
 | 6 | `lec6-chap8-dpo.md` | 8 | DPO / direct alignment |
 | 7 | `lec7-chap12-synthetic-data.md` | 12 | Synthetic data, distillation |
 | 8 | `lec8-chap10-11-preferences.md` | 10, 11 | Preference data, prompting |
