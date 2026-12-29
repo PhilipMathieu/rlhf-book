@@ -33,6 +33,7 @@ python book/scripts/some_script.py
 The repo includes Claude Code skills under `.claude/skills/`.
 For code experiments, use `.claude/skills/run-rlhf-code-experiment/SKILL.md`; it maps reader goals to the maintained examples under `code/` and specifies what metrics to report.
 For live preview of teaching slides, use `.claude/skills/serve-course-lecture/SKILL.md`; course lecture HTML must be served from `teach/course/` or images referenced as `assets/...` will break.
+To add a model to the training recipe library, with each stage linked to the course, use `.claude/skills/paper-to-course-note/SKILL.md`; notes live in `notes/paper-curricula/` (fork-only).
 For diagram review, use `.claude/skills/gemini-feedback/SKILL.md`; it sends a generated diagram and relevant mathematical context to Gemini for textbook-quality feedback.
 
 ## Directory Structure

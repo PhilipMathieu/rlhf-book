@@ -1,0 +1,204 @@
+{
+  "slug": "nemotron-cascade",
+  "aliases": [
+    "Nemotron-Cascade 2",
+    "Nemotron-Cascade",
+    "Cascade RL"
+  ],
+  "sources": {
+    "C2": {
+      "role": "paper",
+      "arxiv": "2603.19220",
+      "version": "v2",
+      "title": "Nemotron-Cascade 2: Post-Training LLMs with Cascade RL and Multi-Domain On-Policy Distillation",
+      "published": "2026-03-19"
+    },
+    "C1": {
+      "role": "paper",
+      "arxiv": "2512.13607",
+      "version": "v2",
+      "title": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
+      "published": "2025-12-15"
+    },
+    "SFTCARD": {
+      "role": "page",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-Cascade-2-SFT-Data/raw/main/README.md",
+      "retrieved": "2026-12-29"
+    },
+    "RLCARD": {
+      "role": "page",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-Cascade-2-RL-data/raw/main/README.md",
+      "retrieved": "2026-12-29"
+    }
+  },
+  "scoreboards": [
+    {
+      "title": "Score after each stage",
+      "variant": "Nemotron-Cascade 1, 8B unified model",
+      "eval_mode": "thinking on, except IFEval (thinking off)",
+      "stages": [
+        {
+          "name": "SFT",
+          "source": "C1",
+          "page": 14,
+          "column": 1
+        },
+        {
+          "name": "RLHF",
+          "source": "C1",
+          "page": 19,
+          "column": 1
+        },
+        {
+          "name": "IF-RL",
+          "source": "C1",
+          "page": 21,
+          "column": 1
+        },
+        {
+          "name": "Math RL",
+          "source": "C1",
+          "page": 24,
+          "column": 1
+        },
+        {
+          "name": "Code RL",
+          "source": "C1",
+          "page": 25,
+          "column": 1
+        },
+        {
+          "name": "SWE RL",
+          "source": "C1",
+          "page": 28,
+          "column": 1
+        }
+      ],
+      "rows": [
+        {
+          "name": "MMLU",
+          "label": "MMLU (EM)",
+          "values": [
+            83.0,
+            83.1,
+            83.4,
+            83.4,
+            83.7,
+            83.7
+          ]
+        },
+        {
+          "name": "MMLU-Pro",
+          "label": "MMLU-Pro (EM)",
+          "values": [
+            74.4,
+            77.8,
+            74.5,
+            75.0,
+            75.3,
+            75.7
+          ]
+        },
+        {
+          "name": "GPQA Diamond",
+          "values": [
+            63.5,
+            66.8,
+            66.1,
+            65.7,
+            67.4,
+            66.5
+          ]
+        },
+        {
+          "name": "ArenaHard",
+          "values": [
+            70.0,
+            90.1,
+            88.0,
+            87.0,
+            87.8,
+            87.9
+          ]
+        },
+        {
+          "name": "IFEval",
+          "values": [
+            70.8,
+            50.1,
+            90.4,
+            92.1,
+            90.7,
+            90.2
+          ]
+        },
+        {
+          "name": "IFBench",
+          "values": [
+            21.2,
+            24.5,
+            40.5,
+            40.4,
+            38.1,
+            40.8
+          ]
+        },
+        {
+          "name": "AIME 2024",
+          "values": [
+            83.6,
+            86.1,
+            86.2,
+            90.2,
+            89.1,
+            89.5
+          ]
+        },
+        {
+          "name": "AIME 2025",
+          "values": [
+            72.8,
+            75.0,
+            75.2,
+            81.9,
+            80.5,
+            80.1
+          ]
+        },
+        {
+          "name": "LiveCodeBench v5",
+          "values": [
+            59.2,
+            70.2,
+            70.2,
+            70.6,
+            75.3,
+            74.3
+          ]
+        },
+        {
+          "name": "LiveCodeBench v6",
+          "values": [
+            56.7,
+            67.2,
+            66.7,
+            67.4,
+            71.5,
+            71.1
+          ]
+        },
+        {
+          "name": "SWE-bench Verified",
+          "values": [
+            26.1,
+            28.2,
+            28.3,
+            30.6,
+            31.6,
+            37.2
+          ]
+        }
+      ]
+    }
+  ]
+}

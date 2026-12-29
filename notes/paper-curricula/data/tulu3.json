@@ -1,0 +1,130 @@
+{
+  "slug": "tulu3",
+  "aliases": [
+    "Tulu 3",
+    "Tool Use 3"
+  ],
+  "sources": {
+    "T3": {
+      "role": "paper",
+      "arxiv": "2411.15124",
+      "version": "v5",
+      "title": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
+      "published": "2024-11-22"
+    },
+    "BLOG405": {
+      "role": "page",
+      "url": "https://allenai.org/blog/tulu-3-405B",
+      "retrieved": "2026-12-29"
+    }
+  },
+  "scoreboards": [
+    {
+      "title": "Score after each stage",
+      "variant": "Tülu 3 405B",
+      "eval_mode": "no thinking mode; higher is better on every row",
+      "stages": [
+        {
+          "name": "SFT",
+          "source": "T3",
+          "page": 8,
+          "column": 4
+        },
+        {
+          "name": "DPO",
+          "source": "T3",
+          "page": 8,
+          "column": 5
+        },
+        {
+          "name": "RLVR",
+          "source": "T3",
+          "page": 8,
+          "column": 6
+        }
+      ],
+      "rows": [
+        {
+          "name": "MMLU",
+          "values": [
+            84.4,
+            86.6,
+            87.0
+          ]
+        },
+        {
+          "name": "PopQA",
+          "values": [
+            55.7,
+            55.4,
+            55.5
+          ]
+        },
+        {
+          "name": "BigBenchHard",
+          "values": [
+            88.0,
+            88.8,
+            88.6
+          ]
+        },
+        {
+          "name": "MATH",
+          "values": [
+            63.4,
+            59.9,
+            67.3
+          ]
+        },
+        {
+          "name": "GSM8K",
+          "values": [
+            93.6,
+            94.2,
+            95.5
+          ]
+        },
+        {
+          "name": "HumanEval",
+          "values": [
+            95.7,
+            97.2,
+            95.9
+          ]
+        },
+        {
+          "name": "HumanEval+",
+          "values": [
+            93.3,
+            93.9,
+            92.9
+          ]
+        },
+        {
+          "name": "IFEval",
+          "values": [
+            82.4,
+            85.0,
+            86.0
+          ]
+        },
+        {
+          "name": "AlpacaEval 2",
+          "values": [
+            30.4,
+            49.8,
+            51.4
+          ]
+        },
+        {
+          "name": "Safety",
+          "values": [
+            87.7,
+            85.5,
+            86.7
+          ]
+        }
+      ]
+    }
+  ]
+}

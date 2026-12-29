@@ -1,0 +1,597 @@
+{
+ "recipes": {
+  "title": "Post-training recipes",
+  "pattern": "recipe|post-training pipeline",
+  "book": [
+   "03-training-overview",
+   "Canonical Training Recipes"
+  ],
+  "slides": [
+   "lec1-chap1-3",
+   "How training recipes have evolved"
+  ],
+  "video": [
+   "o6l6tJQgUg4",
+   "31:40"
+  ]
+ },
+ "stage-order": {
+  "title": "Sequential or parallel stages",
+  "pattern": "sequential|cascade|multi-stage",
+  "book": [
+   "03-training-overview",
+   "Transition to MOPD and Agents"
+  ],
+  "slides": [
+   "qa-03",
+   "Q1: \"Should capabilities be trained separately, then merged?\""
+  ],
+  "video": [
+   "6StK9ttLNbQ",
+   "1:11"
+  ]
+ },
+ "sft": {
+  "title": "Instruction tuning (SFT)",
+  "pattern": "\\bsft\\b|supervised fine-?tuning|instruction[- ]tuning",
+  "book": [
+   "04-instruction-tuning",
+   null
+  ],
+  "slides": [
+   "lec2-chap4-5-9",
+   "Where does instruction tuning fit?"
+  ],
+  "video": [
+   "4gIwiSPmQkU",
+   "4:20"
+  ],
+  "code": "instruction_tuning"
+ },
+ "sft-data": {
+  "title": "SFT data and prompt budgets",
+  "pattern": "prompt (mix|dataset)|sft data",
+  "book": [
+   "04-instruction-tuning",
+   "Best Practices for Instruction Tuning"
+  ],
+  "slides": [
+   "lec2-chap4-5-9",
+   "Ingredients for post-training: Prompts"
+  ],
+  "video": [
+   "4gIwiSPmQkU",
+   "14:40"
+  ]
+ },
+ "synthetic-data": {
+  "title": "Synthetic data",
+  "pattern": "synthetic (data|prompt|instruction|preference)|persona",
+  "book": [
+   "12-synthetic-data",
+   "The Roles of Synthetic Data"
+  ],
+  "slides": [
+   "lec7-chap12-synthetic-data",
+   "What synthetic data is used for"
+  ],
+  "video": [
+   "6nyJ8y8ghsE",
+   "4:21"
+  ]
+ },
+ "distillation": {
+  "title": "Distillation by training on model outputs",
+  "pattern": "distill",
+  "book": [
+   "12-synthetic-data",
+   "Distillation with Synthetic Data"
+  ],
+  "slides": [
+   "lec7-chap12-synthetic-data",
+   "Distillation 2: The synthetic-data generation pipeline"
+  ],
+  "video": [
+   "6nyJ8y8ghsE",
+   "8:41"
+  ]
+ },
+ "preference-data": {
+  "title": "Preference data",
+  "pattern": "preference (data|dataset|pair)|helpsteer|ultrafeedback",
+  "book": [
+   "11-preference-data",
+   "Collecting Preference Data"
+  ],
+  "slides": [
+   "lec8-chap10-11-preferences",
+   "Where we started -- why collect preference data"
+  ],
+  "video": [
+   "Y2tv5vuaxFs",
+   "20:22"
+  ]
+ },
+ "on-policy-preferences": {
+  "title": "On-policy synthetic preferences",
+  "pattern": "on-policy (preference )?data",
+  "book": [
+   "08-direct-alignment",
+   "DAAs with Synthetic Preference Data"
+  ],
+  "slides": [
+   "lec6-chap8-dpo",
+   "DAAs work with synthetic preference data"
+  ],
+  "video": [
+   "6g6b4gvO-y0",
+   "36:52"
+  ]
+ },
+ "ai-feedback": {
+  "title": "AI feedback (RLAIF)",
+  "pattern": "\\brlaif\\b|constitutional ai|ai feedback",
+  "book": [
+   "12-synthetic-data",
+   "AI Feedback"
+  ],
+  "slides": [
+   "lec7-chap12-synthetic-data",
+   "Reinforcement learning from AI feedback (RLAIF)"
+  ],
+  "video": [
+   "6nyJ8y8ghsE",
+   "37:56"
+  ]
+ },
+ "instruction-following": {
+  "title": "Precise instruction following",
+  "pattern": "ifeval|ifbench|instruction[- ]following",
+  "book": [
+   "11-preference-data",
+   "Structured Preference Data"
+  ],
+  "slides": [
+   "lec8-chap10-11-preferences",
+   "Structured (synthetic) preference data"
+  ],
+  "video": [
+   "Y2tv5vuaxFs",
+   "25:56"
+  ]
+ },
+ "dpo": {
+  "title": "DPO",
+  "pattern": "\\bdpo\\b|\\bsimpo\\b|\\bipo\\b|\\bkto\\b|direct preference",
+  "book": [
+   "08-direct-alignment",
+   "How DPO Works"
+  ],
+  "slides": [
+   "lec6-chap8-dpo",
+   "The DPO loss"
+  ],
+  "video": [
+   "6g6b4gvO-y0",
+   "24:17"
+  ],
+  "code": "direct_alignment"
+ },
+ "dpo-vs-rl": {
+  "title": "DPO compared with RL",
+  "pattern": "ppo.{0,80}dpo|dpo.{0,80}ppo",
+  "book": [
+   "08-direct-alignment",
+   "DAAs vs. RL: Online vs. Offline Data"
+  ],
+  "slides": [
+   "lec6-chap8-dpo",
+   "DPO vs. RL: Offline vs. online"
+  ],
+  "video": null
+ },
+ "reward-models": {
+  "title": "Reward models",
+  "pattern": "reward model|\\brms?\\b",
+  "book": [
+   "05-reward-models",
+   "Training a Bradley-Terry Reward Model"
+  ],
+  "slides": [
+   "lec2-chap4-5-9",
+   "The Bradley-Terry model of preferences"
+  ],
+  "video": [
+   "4gIwiSPmQkU",
+   "25:00"
+  ],
+  "code": "reward_models"
+ },
+ "generative-rm": {
+  "title": "Generative reward models and LLM judges",
+  "pattern": "generative reward model|\\bgenrm\\b|llm[- ](as[- ]a[- ])?judge|llm judge",
+  "book": [
+   "05-reward-models",
+   "Generative Reward Modeling (a.k.a. LLM-as-a-judge)"
+  ],
+  "slides": [
+   "lec2-chap4-5-9",
+   "Generative reward modeling: LLM-as-a-judge"
+  ],
+  "video": [
+   "4gIwiSPmQkU",
+   "42:23"
+  ]
+ },
+ "ppo": {
+  "title": "PPO",
+  "pattern": "\\bppo\\b|proximal policy",
+  "book": [
+   "06-policy-gradients",
+   "Proximal Policy Optimization (PPO)"
+  ],
+  "slides": [
+   "lec3-chap6-p1",
+   "If REINFORCE is so simple, why PPO?"
+  ],
+  "video": [
+   "K_Sj_-1BUMM",
+   "34:10"
+  ],
+  "code": "policy_gradients"
+ },
+ "value-function": {
+  "title": "Value function",
+  "pattern": "value (function|network|model|head)",
+  "book": [
+   "06-policy-gradients",
+   "Value Functions and PPO"
+  ],
+  "slides": [
+   "lec4-chap6-p2",
+   "Value function initialization"
+  ],
+  "video": [
+   "i-AIMpZHgeg",
+   "27:41"
+  ]
+ },
+ "grpo": {
+  "title": "GRPO",
+  "pattern": "\\bgrpo\\b|group relative policy",
+  "book": [
+   "06-policy-gradients",
+   "Group Relative Policy Optimization (GRPO)"
+  ],
+  "slides": [
+   "lec3-chap6-p1",
+   "GRPO: PPO for the reasoning era"
+  ],
+  "video": [
+   "K_Sj_-1BUMM",
+   "51:18"
+  ],
+  "code": "policy_gradients"
+ },
+ "rlvr": {
+  "title": "RL with verifiable rewards (RLVR)",
+  "pattern": "\\brlvr\\b|verifiable reward",
+  "book": [
+   "07-reasoning",
+   "The Role of RLVR"
+  ],
+  "slides": [
+   "lec5-chap7",
+   "RLHF vs RLVR: How reward changes everything"
+  ],
+  "video": [
+   "o4AB5xHIDdM",
+   "3:29"
+  ]
+ },
+ "format-rewards": {
+  "title": "Format and language-consistency rewards",
+  "pattern": "format reward|language consistency",
+  "book": [
+   "07-reasoning",
+   "Common Practices in Training Reasoning Models"
+  ],
+  "slides": [
+   "lec5-chap7",
+   "Recipe decisions (2/4)"
+  ],
+  "video": [
+   "o4AB5xHIDdM",
+   "40:10"
+  ]
+ },
+ "inference-scaling": {
+  "title": "Inference-time scaling",
+  "pattern": "inference-time (compute|scaling)|test-time (compute|scaling)|majority vot|self-consistency",
+  "book": [
+   "07-reasoning",
+   "RL Training vs. Inference-Time Scaling"
+  ],
+  "slides": [
+   "lec5-chap7",
+   "Recall: RL training vs inference-time scaling"
+  ],
+  "video": [
+   "o4AB5xHIDdM",
+   "5:46"
+  ]
+ },
+ "prompt-filtering": {
+  "title": "Difficulty filtering and curricula",
+  "pattern": "dynamic filtering|online filtering|curriculum|difficulty(-based)? filtering",
+  "book": [
+   "07-reasoning",
+   "Common Practices in Training Reasoning Models"
+  ],
+  "slides": [
+   "lec5-chap7",
+   "Recipe decisions (1/4)"
+  ],
+  "video": [
+   "o4AB5xHIDdM",
+   "35:03"
+  ]
+ },
+ "kl": {
+  "title": "KL penalty",
+  "pattern": "\\bkl\\b|kullback",
+  "book": [
+   "15-regularization",
+   "KL Divergence in RL Optimization"
+  ],
+  "slides": [
+   "lec10-chap15-regularization",
+   "A KL penalty to the reference model controls reward"
+  ],
+  "video": [
+   "IwpYxANrpUs",
+   "2:46"
+  ]
+ },
+ "kl-rlvr": {
+  "title": "KL penalty in RLVR",
+  "pattern": "\\bkl\\b|kullback",
+  "book": [
+   "06-policy-gradients",
+   "Double Regularization"
+  ],
+  "slides": [
+   "qa-03",
+   "Q2: \"Why does RLVR often omit the KL penalty?\""
+  ],
+  "video": [
+   "6StK9ttLNbQ",
+   "4:17"
+  ]
+ },
+ "over-optimization": {
+  "title": "Over-optimization",
+  "pattern": "over-?optimi[sz]|reward hacking|goodhart",
+  "book": [
+   "14-over-optimization",
+   null
+  ],
+  "slides": [
+   "lec9-chap14-appb-overoptimization",
+   "The shape of over-optimization"
+  ],
+  "video": [
+   "y04JhXpiI4s",
+   "4:20"
+  ]
+ },
+ "reward-hacking": {
+  "title": "Reward hacking",
+  "pattern": "reward[- ]hack",
+  "book": [
+   "14-over-optimization",
+   "Managing Proxy Objectives"
+  ],
+  "slides": [
+   "lec11-chap13-tools",
+   "Frontier practice: Reward hacking"
+  ],
+  "video": [
+   "GMry2DzC304",
+   "33:55"
+  ]
+ },
+ "forgetting": {
+  "title": "Forgetting",
+  "pattern": "catastrophic forgetting|model merging|weight averag",
+  "book": [
+   "15-regularization",
+   "Retaining by Doing: On-Policy Data Mitigates Forgetting"
+  ],
+  "slides": [
+   "lec10-chap15-regularization",
+   "Which direction should forget less?"
+  ],
+  "video": [
+   "IwpYxANrpUs",
+   "22:14"
+  ]
+ },
+ "async-rl": {
+  "title": "Asynchronous RL",
+  "pattern": "asynchronous|\\basync\\b",
+  "book": [
+   "06-policy-gradients",
+   "Asynchronous RL Systems"
+  ],
+  "slides": [
+   "lec4-chap6-p2",
+   "Asynchronous RL training"
+  ],
+  "video": [
+   "viFNbE11cK8",
+   "21:08"
+  ]
+ },
+ "off-policy-correction": {
+  "title": "Sampler and trainer mismatch",
+  "pattern": "icepop|train(ing)?-inference (mismatch|discrepancy|consistency)|importance[- ]sampling",
+  "book": [
+   "06-policy-gradients",
+   "Truncated Importance Sampling"
+  ],
+  "slides": [
+   "lec10-chap15-regularization",
+   "A trust region on the sampling distribution"
+  ],
+  "video": [
+   "IwpYxANrpUs",
+   "28:20"
+  ]
+ },
+ "on-policy-distillation": {
+  "title": "On-policy distillation",
+  "pattern": "on-policy (cross-stage )?distillation|\\bmopd\\b|\\bopd\\b",
+  "book": [
+   "12-synthetic-data",
+   "From Offline to On-Policy Distillation"
+  ],
+  "slides": [
+   "lec7-chap12-synthetic-data",
+   "The on-policy distillation objective"
+  ],
+  "video": [
+   "6nyJ8y8ghsE",
+   "24:42"
+  ]
+ },
+ "mopd": {
+  "title": "Distilling from several teachers (MOPD)",
+  "pattern": "on-policy (cross-stage )?distillation|\\bmopd\\b|\\bopd\\b",
+  "book": [
+   "12-synthetic-data",
+   "Modern OPD Variants"
+  ],
+  "slides": [
+   "lec7-chap12-synthetic-data",
+   "Multi-teacher on-policy distillation (MOPD)"
+  ],
+  "video": [
+   "6nyJ8y8ghsE",
+   "31:52"
+  ]
+ },
+ "agents": {
+  "title": "Tool use and agent environments",
+  "pattern": "tool[- ](use|calling)|agentic|swe-?bench",
+  "book": [
+   "13-tools",
+   "Multistep Tool Reasoning"
+  ],
+  "slides": [
+   "lec11-chap13-tools",
+   "For RL, environments are the bottleneck"
+  ],
+  "video": [
+   "GMry2DzC304",
+   "26:29"
+  ]
+ },
+ "rejection-sampling": {
+  "title": "Rejection sampling",
+  "pattern": "rejection sampling|best[- ]of[- ]n\\b",
+  "book": [
+   "09-rejection-sampling",
+   null
+  ],
+  "slides": [
+   "lec2-chap4-5-9",
+   "Rejection sampling overview"
+  ],
+  "video": [
+   "4gIwiSPmQkU",
+   "43:57"
+  ],
+  "code": "rejection_sampling"
+ },
+ "chat-evals": {
+  "title": "Chat style and chat evaluations",
+  "pattern": "length bias|verbos|overlong|length[- ]normali[sz]",
+  "book": [
+   "appendix-b-style",
+   "The Chattiness Balance"
+  ],
+  "slides": [
+   "lec9-chap14-appb-overoptimization",
+   "The chattiness balance -- many chat evals were easy to overfit"
+  ],
+  "video": [
+   "y04JhXpiI4s",
+   "17:23"
+  ]
+ },
+ "safety": {
+  "title": "Safety and refusals",
+  "pattern": "refus|safety",
+  "book": [
+   "14-over-optimization",
+   "Over-Refusal and \"Too Much RLHF\""
+  ],
+  "slides": [
+   "lec9-chap14-appb-overoptimization",
+   "An example, over-refusals: \"Too much RLHF\"?"
+  ],
+  "video": [
+   "y04JhXpiI4s",
+   "11:08"
+  ]
+ },
+ "rubrics": {
+  "title": "Rubrics",
+  "pattern": "\\brubrics?\\b",
+  "book": [
+   "12-synthetic-data",
+   "Rubrics: Prompt-Specific AI Feedback for Training"
+  ],
+  "slides": [
+   "lec7-chap12-synthetic-data",
+   "Why did rubrics become popular?"
+  ],
+  "video": [
+   "6nyJ8y8ghsE",
+   "45:40"
+  ]
+ },
+ "contamination": {
+  "title": "Contamination",
+  "pattern": "contaminat",
+  "book": [
+   "16-evaluation",
+   "Contamination"
+  ],
+  "slides": [
+   "lec12-chap16-evals",
+   "Contamination: Is training on test intentional?"
+  ],
+  "video": [
+   "dFafQmClYq4",
+   "27:02"
+  ]
+ },
+ "eval-variance": {
+  "title": "Evaluation variance",
+  "pattern": "unseen eval|held-?out|few-shot|chain[- ]of[- ]thought|avg@",
+  "book": [
+   "appendix-c-practical",
+   "Evaluation Variance"
+  ],
+  "slides": [
+   "lec12-chap16-evals",
+   "Evaluation variance is everywhere"
+  ],
+  "video": [
+   "dFafQmClYq4",
+   "21:33"
+  ]
+ }
+}
