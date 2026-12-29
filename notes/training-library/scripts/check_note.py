@@ -185,6 +185,11 @@ def show(slug: str) -> None:
             print(f"  [{key} p. {n}] ...{' '.join(words[best:best + 60])}...")
 
 
+def course_urls(text: str) -> list[str]:
+    """Course links in Markdown: [text](url), <url> or bare."""
+    return [u.rstrip(".,;:*") for u in re.findall(rf"{re.escape(c.SITE)}/[^\s()\[\]<>|\"]+", text)]
+
+
 def live() -> list[str]:
     """Compare every course link with the published site."""
     errs, cache = [], {}
@@ -207,8 +212,8 @@ def live() -> list[str]:
             elif h["file"].startswith("teach/") and h["heading"] in c.slide_numbers(stem):
                 targets.add(("slides", stem, h["heading"]))
     # Course links typed into a factsheet, outside the generated blocks
-    typed = {u.rstrip(".,;") for slug in c.slugs() for block in blocks((c.NOTES / f"{slug}.md").read_text(encoding="utf-8"))
-             for u in re.findall(rf"{re.escape(c.SITE)}/[^\s)\]]+", block)}
+    typed = {u for slug in c.slugs() for block in blocks((c.NOTES / f"{slug}.md").read_text(encoding="utf-8"))
+             for u in course_urls(block)}
     for link in sorted(typed):
         url, _, anchor = link.partition("#")
         try:
