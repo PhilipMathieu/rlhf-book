@@ -21,7 +21,7 @@
 
 **In the course**
 
-- *Post-training recipes:* [Chapter 3, “Canonical Training Recipes”](https://rlhfbook.com/c/03-training-overview#canonical-training-recipes) · [Lecture 1 slide 44](https://rlhfbook.com/teach/course/lec1-chap1-3/#44) · [video 31:40](https://www.youtube.com/watch?v=o6l6tJQgUg4&t=1900)
+- *Post-training recipes:* [Ch. 3](https://rlhfbook.com/c/03-training-overview#canonical-training-recipes) · [Lec 1 slide 44](https://rlhfbook.com/teach/course/lec1-chap1-3/#44) · [video 31:40](https://www.youtube.com/watch?v=o6l6tJQgUg4&t=1900)
 
 <!-- /lookup -->
 
@@ -43,9 +43,9 @@
 
 **In the course**
 
-- *Tool use and agent environments:* [Chapter 13, “Multistep Tool Reasoning”](https://rlhfbook.com/c/13-tools#multistep-tool-reasoning) · [Lecture 11 slide 26](https://rlhfbook.com/teach/course/lec11-chap13-tools/#26) · [video 26:29](https://www.youtube.com/watch?v=GMry2DzC304&t=1589)
-- *RL with verifiable rewards (RLVR):* [Chapter 7, “The Role of RLVR”](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lecture 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
-- *Reward hacking:* [Chapter 14, “Managing Proxy Objectives”](https://rlhfbook.com/c/14-over-optimization#managing-proxy-objectives) · [Lecture 11 slide 33](https://rlhfbook.com/teach/course/lec11-chap13-tools/#33) · [video 33:55](https://www.youtube.com/watch?v=GMry2DzC304&t=2035)
+- *Tool use and agent environments:* [Ch. 13](https://rlhfbook.com/c/13-tools#multistep-tool-reasoning) · [Lec 11 slide 26](https://rlhfbook.com/teach/course/lec11-chap13-tools/#26) · [video 26:29](https://www.youtube.com/watch?v=GMry2DzC304&t=1589)
+- *RL with verifiable rewards (RLVR):* [Ch. 7](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lec 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
+- *Reward hacking:* [Ch. 14](https://rlhfbook.com/c/14-over-optimization#managing-proxy-objectives) · [Lec 11 slide 33](https://rlhfbook.com/teach/course/lec11-chap13-tools/#33) · [video 33:55](https://www.youtube.com/watch?v=GMry2DzC304&t=2035)
 
 <!-- /lookup -->
 
@@ -67,9 +67,9 @@ describes the long-horizon RL method without using that name [B52]:
 
 **In the course**
 
-- *PPO:* [Chapter 6, “Proximal Policy Optimization (PPO)”](https://rlhfbook.com/c/06-policy-gradients#proximal-policy-optimization-ppo) · [Lecture 3 slide 56](https://rlhfbook.com/teach/course/lec3-chap6-p1/#56) · [video 34:10](https://www.youtube.com/watch?v=K_Sj_-1BUMM&t=2050) · [code](../../code/policy_gradients/README.md)
-- *Value function:* [Chapter 6, “Value Functions and PPO”](https://rlhfbook.com/c/06-policy-gradients#value-functions-and-ppo) · [Lecture 4 slide 30](https://rlhfbook.com/teach/course/lec4-chap6-p2/#30) · [video 27:41](https://www.youtube.com/watch?v=i-AIMpZHgeg&t=1661)
-- *Reward hacking:* [Chapter 14, “Managing Proxy Objectives”](https://rlhfbook.com/c/14-over-optimization#managing-proxy-objectives) · [Lecture 11 slide 33](https://rlhfbook.com/teach/course/lec11-chap13-tools/#33) · [video 33:55](https://www.youtube.com/watch?v=GMry2DzC304&t=2035)
+- *PPO:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#proximal-policy-optimization-ppo) · [Lec 3 slide 56](https://rlhfbook.com/teach/course/lec3-chap6-p1/#56) · [video 34:10](https://www.youtube.com/watch?v=K_Sj_-1BUMM&t=2050) · [code](../../code/policy_gradients/README.md)
+- *Value function:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#value-functions-and-ppo) · [Lec 4 slide 30](https://rlhfbook.com/teach/course/lec4-chap6-p2/#30) · [video 27:41](https://www.youtube.com/watch?v=i-AIMpZHgeg&t=1661)
+- *Reward hacking:* [Ch. 14](https://rlhfbook.com/c/14-over-optimization#managing-proxy-objectives) · [Lec 11 slide 33](https://rlhfbook.com/teach/course/lec11-chap13-tools/#33) · [video 33:55](https://www.youtube.com/watch?v=GMry2DzC304&t=2035)
 
 <!-- /lookup -->
 
@@ -88,8 +88,8 @@ describes the long-horizon RL method without using that name [B52]:
 
 **In the course**
 
-- *Asynchronous RL:* [Chapter 6, “Asynchronous RL Systems”](https://rlhfbook.com/c/06-policy-gradients#asynchronous-rl-systems) · [Lecture 4 slide 47](https://rlhfbook.com/teach/course/lec4-chap6-p2/#47) · [video 21:08](https://www.youtube.com/watch?v=viFNbE11cK8&t=1268)
-- *Sampler and trainer mismatch:* [Chapter 6, “Truncated Importance Sampling”](https://rlhfbook.com/c/06-policy-gradients#truncated-importance-sampling) · [Lecture 10 slide 28](https://rlhfbook.com/teach/course/lec10-chap15-regularization/#28) · [video 28:20](https://www.youtube.com/watch?v=IwpYxANrpUs&t=1700)
+- *Asynchronous RL:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#asynchronous-rl-systems) · [Lec 4 slide 47](https://rlhfbook.com/teach/course/lec4-chap6-p2/#47) · [video 21:08](https://www.youtube.com/watch?v=viFNbE11cK8&t=1268)
+- *Sampler and trainer mismatch:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#truncated-importance-sampling) · [Lec 10 slide 28](https://rlhfbook.com/teach/course/lec10-chap15-regularization/#28) · [video 28:20](https://www.youtube.com/watch?v=IwpYxANrpUs&t=1700)
 
 <!-- /lookup -->
 
@@ -117,9 +117,14 @@ No scores between stages. Final model against its predecessor:
 
 <!-- mentions -->
 
+<details markdown="1">
+<summary>Every mention by name (recordings 1)</summary>
+
 **Recordings**
 
 - Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions: [1:31](https://www.youtube.com/watch?v=_1rvyvl6k8k&t=91)
+
+</details>
 
 <!-- /mentions -->
 

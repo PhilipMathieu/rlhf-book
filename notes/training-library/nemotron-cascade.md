@@ -21,9 +21,9 @@
 
 **In the course**
 
-- *Post-training recipes:* [Chapter 3, “Canonical Training Recipes”](https://rlhfbook.com/c/03-training-overview#canonical-training-recipes) · [Lecture 1 slide 44](https://rlhfbook.com/teach/course/lec1-chap1-3/#44) · [video 31:40](https://www.youtube.com/watch?v=o6l6tJQgUg4&t=1900)
-- *Sequential or parallel stages:* [Chapter 3, “Transition to MOPD and Agents”](https://rlhfbook.com/c/03-training-overview#transition-to-mopd-and-agents) · [Q&A 3 slide 2](https://rlhfbook.com/teach/course/qa-03/#2) · [video 1:11](https://www.youtube.com/watch?v=6StK9ttLNbQ&t=71)
-- *Forgetting:* [Chapter 15, “Retaining by Doing: On-Policy Data Mitigates Forgetting”](https://rlhfbook.com/c/15-regularization#retaining-by-doing-on-policy-data-mitigates-forgetting) · [Lecture 10 slide 22](https://rlhfbook.com/teach/course/lec10-chap15-regularization/#22) · [video 22:14](https://www.youtube.com/watch?v=IwpYxANrpUs&t=1334)
+- *Post-training recipes:* [Ch. 3](https://rlhfbook.com/c/03-training-overview#canonical-training-recipes) · [Lec 1 slide 44](https://rlhfbook.com/teach/course/lec1-chap1-3/#44) · [video 31:40](https://www.youtube.com/watch?v=o6l6tJQgUg4&t=1900)
+- *Sequential or parallel stages:* [Ch. 3](https://rlhfbook.com/c/03-training-overview#transition-to-mopd-and-agents) · [Q&A 3 slide 2](https://rlhfbook.com/teach/course/qa-03/#2) · [video 1:11](https://www.youtube.com/watch?v=6StK9ttLNbQ&t=71)
+- *Forgetting:* [Ch. 15](https://rlhfbook.com/c/15-regularization#retaining-by-doing-on-policy-data-mitigates-forgetting) · [Lec 10 slide 22](https://rlhfbook.com/teach/course/lec10-chap15-regularization/#22) · [video 22:14](https://www.youtube.com/watch?v=IwpYxANrpUs&t=1334)
 
 <!-- /lookup -->
 
@@ -50,8 +50,8 @@
 
 **In the course**
 
-- *GRPO:* [Chapter 6, “Group Relative Policy Optimization (GRPO)”](https://rlhfbook.com/c/06-policy-gradients#group-relative-policy-optimization-grpo) · [Lecture 3 slide 81](https://rlhfbook.com/teach/course/lec3-chap6-p1/#81) · [video 51:18](https://www.youtube.com/watch?v=K_Sj_-1BUMM&t=3078) · [code](../../code/policy_gradients/README.md)
-- *KL penalty:* [Chapter 15, “KL Divergence in RL Optimization”](https://rlhfbook.com/c/15-regularization#kl-divergence-in-rl-optimization) · [Lecture 10 slide 8](https://rlhfbook.com/teach/course/lec10-chap15-regularization/#8) · [video 2:46](https://www.youtube.com/watch?v=IwpYxANrpUs&t=166)
+- *GRPO:* [Ch. 6](https://rlhfbook.com/c/06-policy-gradients#group-relative-policy-optimization-grpo) · [Lec 3 slide 81](https://rlhfbook.com/teach/course/lec3-chap6-p1/#81) · [video 51:18](https://www.youtube.com/watch?v=K_Sj_-1BUMM&t=3078) · [code](../../code/policy_gradients/README.md)
+- *KL penalty:* [Ch. 15](https://rlhfbook.com/c/15-regularization#kl-divergence-in-rl-optimization) · [Lec 10 slide 8](https://rlhfbook.com/teach/course/lec10-chap15-regularization/#8) · [video 2:46](https://www.youtube.com/watch?v=IwpYxANrpUs&t=166)
 
 <!-- /lookup -->
 
@@ -83,9 +83,9 @@
 
 **In the course**
 
-- *Instruction tuning (SFT):* [Chapter 4](https://rlhfbook.com/c/04-instruction-tuning) · [Lecture 2 slide 6](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#6) · [video 4:20](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=260) · [code](../../code/instruction_tuning/README.md)
-- *SFT data and prompt budgets:* [Chapter 4, “Best Practices for Instruction Tuning”](https://rlhfbook.com/c/04-instruction-tuning#best-practices-for-instruction-tuning) · [Lecture 2 slide 25](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#25) · [video 14:40](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=880)
-- *Synthetic data:* [Chapter 12, “The Roles of Synthetic Data”](https://rlhfbook.com/c/12-synthetic-data#the-roles-of-synthetic-data) · [Lecture 7 slide 7](https://rlhfbook.com/teach/course/lec7-chap12-synthetic-data/#7) · [video 4:21](https://www.youtube.com/watch?v=6nyJ8y8ghsE&t=261)
+- *Instruction tuning (SFT):* [Ch. 4](https://rlhfbook.com/c/04-instruction-tuning) · [Lec 2 slide 6](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#6) · [video 4:20](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=260) · [code](../../code/instruction_tuning/README.md)
+- *SFT data and prompt budgets:* [Ch. 4](https://rlhfbook.com/c/04-instruction-tuning#best-practices-for-instruction-tuning) · [Lec 2 slide 25](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#25) · [video 14:40](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=880)
+- *Synthetic data:* [Ch. 12](https://rlhfbook.com/c/12-synthetic-data#the-roles-of-synthetic-data) · [Lec 7 slide 7](https://rlhfbook.com/teach/course/lec7-chap12-synthetic-data/#7) · [video 4:21](https://www.youtube.com/watch?v=6nyJ8y8ghsE&t=261)
 
 <!-- /lookup -->
 
@@ -102,9 +102,9 @@
 
 **In the course**
 
-- *RL with verifiable rewards (RLVR):* [Chapter 7, “The Role of RLVR”](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lecture 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
-- *Precise instruction following:* [Chapter 11, “Structured Preference Data”](https://rlhfbook.com/c/11-preference-data#structured-preference-data) · [Lecture 8 slide 32](https://rlhfbook.com/teach/course/lec8-chap10-11-preferences/#32) · [video 25:56](https://www.youtube.com/watch?v=Y2tv5vuaxFs&t=1556)
-- *Difficulty filtering and curricula:* [Chapter 7, “Common Practices in Training Reasoning Models”](https://rlhfbook.com/c/07-reasoning#common-practices-in-training-reasoning-models) · [Lecture 5 slide 31](https://rlhfbook.com/teach/course/lec5-chap7/#31) · [video 35:03](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=2103)
+- *RL with verifiable rewards (RLVR):* [Ch. 7](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lec 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
+- *Precise instruction following:* [Ch. 11](https://rlhfbook.com/c/11-preference-data#structured-preference-data) · [Lec 8 slide 32](https://rlhfbook.com/teach/course/lec8-chap10-11-preferences/#32) · [video 25:56](https://www.youtube.com/watch?v=Y2tv5vuaxFs&t=1556)
+- *Difficulty filtering and curricula:* [Ch. 7](https://rlhfbook.com/c/07-reasoning#common-practices-in-training-reasoning-models) · [Lec 5 slide 31](https://rlhfbook.com/teach/course/lec5-chap7/#31) · [video 35:03](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=2103)
 
 <!-- /lookup -->
 
@@ -120,8 +120,8 @@
 
 **In the course**
 
-- *RL with verifiable rewards (RLVR):* [Chapter 7, “The Role of RLVR”](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lecture 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
-- *Tool use and agent environments:* [Chapter 13, “Multistep Tool Reasoning”](https://rlhfbook.com/c/13-tools#multistep-tool-reasoning) · [Lecture 11 slide 26](https://rlhfbook.com/teach/course/lec11-chap13-tools/#26) · [video 26:29](https://www.youtube.com/watch?v=GMry2DzC304&t=1589)
+- *RL with verifiable rewards (RLVR):* [Ch. 7](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lec 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
+- *Tool use and agent environments:* [Ch. 13](https://rlhfbook.com/c/13-tools#multistep-tool-reasoning) · [Lec 11 slide 26](https://rlhfbook.com/teach/course/lec11-chap13-tools/#26) · [video 26:29](https://www.youtube.com/watch?v=GMry2DzC304&t=1589)
 
 <!-- /lookup -->
 
@@ -143,8 +143,8 @@
 
 **In the course**
 
-- *On-policy distillation:* [Chapter 12, “From Offline to On-Policy Distillation”](https://rlhfbook.com/c/12-synthetic-data#from-offline-to-on-policy-distillation) · [Lecture 7 slide 26](https://rlhfbook.com/teach/course/lec7-chap12-synthetic-data/#26) · [video 24:42](https://www.youtube.com/watch?v=6nyJ8y8ghsE&t=1482)
-- *Distilling from several teachers (MOPD):* [Chapter 12, “Modern OPD Variants”](https://rlhfbook.com/c/12-synthetic-data#modern-opd-variants) · [Lecture 7 slide 30](https://rlhfbook.com/teach/course/lec7-chap12-synthetic-data/#30) · [video 31:52](https://www.youtube.com/watch?v=6nyJ8y8ghsE&t=1912)
+- *On-policy distillation:* [Ch. 12](https://rlhfbook.com/c/12-synthetic-data#from-offline-to-on-policy-distillation) · [Lec 7 slide 26](https://rlhfbook.com/teach/course/lec7-chap12-synthetic-data/#26) · [video 24:42](https://www.youtube.com/watch?v=6nyJ8y8ghsE&t=1482)
+- *Distilling from several teachers (MOPD):* [Ch. 12](https://rlhfbook.com/c/12-synthetic-data#modern-opd-variants) · [Lec 7 slide 30](https://rlhfbook.com/teach/course/lec7-chap12-synthetic-data/#30) · [video 31:52](https://www.youtube.com/watch?v=6nyJ8y8ghsE&t=1912)
 
 <!-- /lookup -->
 
@@ -161,10 +161,10 @@
 
 **In the course**
 
-- *Generative reward models and LLM judges:* [Chapter 5, “Generative Reward Modeling (a.k.a. LLM-as-a-judge)”](https://rlhfbook.com/c/05-reward-models#generative-reward-modeling-a.k.a.-llm-as-a-judge) · [Lecture 2 slide 58](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#58) · [video 42:23](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=2543)
-- *Preference data:* [Chapter 11, “Collecting Preference Data”](https://rlhfbook.com/c/11-preference-data#collecting-preference-data) · [Lecture 8 slide 23](https://rlhfbook.com/teach/course/lec8-chap10-11-preferences/#23) · [video 20:22](https://www.youtube.com/watch?v=Y2tv5vuaxFs&t=1222)
-- *KL penalty:* [Chapter 15, “KL Divergence in RL Optimization”](https://rlhfbook.com/c/15-regularization#kl-divergence-in-rl-optimization) · [Lecture 10 slide 8](https://rlhfbook.com/teach/course/lec10-chap15-regularization/#8) · [video 2:46](https://www.youtube.com/watch?v=IwpYxANrpUs&t=166)
-- *Over-optimization:* [Chapter 14](https://rlhfbook.com/c/14-over-optimization) · [Lecture 9 slide 9](https://rlhfbook.com/teach/course/lec9-chap14-appb-overoptimization/#9) · [video 4:20](https://www.youtube.com/watch?v=y04JhXpiI4s&t=260)
+- *Generative reward models and LLM judges:* [Ch. 5](https://rlhfbook.com/c/05-reward-models#generative-reward-modeling-a.k.a.-llm-as-a-judge) · [Lec 2 slide 58](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#58) · [video 42:23](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=2543)
+- *Preference data:* [Ch. 11](https://rlhfbook.com/c/11-preference-data#collecting-preference-data) · [Lec 8 slide 23](https://rlhfbook.com/teach/course/lec8-chap10-11-preferences/#23) · [video 20:22](https://www.youtube.com/watch?v=Y2tv5vuaxFs&t=1222)
+- *KL penalty:* [Ch. 15](https://rlhfbook.com/c/15-regularization#kl-divergence-in-rl-optimization) · [Lec 10 slide 8](https://rlhfbook.com/teach/course/lec10-chap15-regularization/#8) · [video 2:46](https://www.youtube.com/watch?v=IwpYxANrpUs&t=166)
+- *Over-optimization:* [Ch. 14](https://rlhfbook.com/c/14-over-optimization) · [Lec 9 slide 9](https://rlhfbook.com/teach/course/lec9-chap14-appb-overoptimization/#9) · [video 4:20](https://www.youtube.com/watch?v=y04JhXpiI4s&t=260)
 
 <!-- /lookup -->
 
@@ -181,7 +181,7 @@
 
 **In the course**
 
-- *Generative reward models and LLM judges:* [Chapter 5, “Generative Reward Modeling (a.k.a. LLM-as-a-judge)”](https://rlhfbook.com/c/05-reward-models#generative-reward-modeling-a.k.a.-llm-as-a-judge) · [Lecture 2 slide 58](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#58) · [video 42:23](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=2543)
+- *Generative reward models and LLM judges:* [Ch. 5](https://rlhfbook.com/c/05-reward-models#generative-reward-modeling-a.k.a.-llm-as-a-judge) · [Lec 2 slide 58](https://rlhfbook.com/teach/course/lec2-chap4-5-9/#58) · [video 42:23](https://www.youtube.com/watch?v=4gIwiSPmQkU&t=2543)
 
 <!-- /lookup -->
 
@@ -197,9 +197,9 @@
 
 **In the course**
 
-- *RL with verifiable rewards (RLVR):* [Chapter 7, “The Role of RLVR”](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lecture 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
-- *Difficulty filtering and curricula:* [Chapter 7, “Common Practices in Training Reasoning Models”](https://rlhfbook.com/c/07-reasoning#common-practices-in-training-reasoning-models) · [Lecture 5 slide 31](https://rlhfbook.com/teach/course/lec5-chap7/#31) · [video 35:03](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=2103)
-- *Reward hacking:* [Chapter 14, “Managing Proxy Objectives”](https://rlhfbook.com/c/14-over-optimization#managing-proxy-objectives) · [Lecture 11 slide 33](https://rlhfbook.com/teach/course/lec11-chap13-tools/#33) · [video 33:55](https://www.youtube.com/watch?v=GMry2DzC304&t=2035)
+- *RL with verifiable rewards (RLVR):* [Ch. 7](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lec 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
+- *Difficulty filtering and curricula:* [Ch. 7](https://rlhfbook.com/c/07-reasoning#common-practices-in-training-reasoning-models) · [Lec 5 slide 31](https://rlhfbook.com/teach/course/lec5-chap7/#31) · [video 35:03](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=2103)
+- *Reward hacking:* [Ch. 14](https://rlhfbook.com/c/14-over-optimization#managing-proxy-objectives) · [Lec 11 slide 33](https://rlhfbook.com/teach/course/lec11-chap13-tools/#33) · [video 33:55](https://www.youtube.com/watch?v=GMry2DzC304&t=2035)
 
 <!-- /lookup -->
 
@@ -218,8 +218,8 @@
 
 **In the course**
 
-- *Tool use and agent environments:* [Chapter 13, “Multistep Tool Reasoning”](https://rlhfbook.com/c/13-tools#multistep-tool-reasoning) · [Lecture 11 slide 26](https://rlhfbook.com/teach/course/lec11-chap13-tools/#26) · [video 26:29](https://www.youtube.com/watch?v=GMry2DzC304&t=1589)
-- *RL with verifiable rewards (RLVR):* [Chapter 7, “The Role of RLVR”](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lecture 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
+- *Tool use and agent environments:* [Ch. 13](https://rlhfbook.com/c/13-tools#multistep-tool-reasoning) · [Lec 11 slide 26](https://rlhfbook.com/teach/course/lec11-chap13-tools/#26) · [video 26:29](https://www.youtube.com/watch?v=GMry2DzC304&t=1589)
+- *RL with verifiable rewards (RLVR):* [Ch. 7](https://rlhfbook.com/c/07-reasoning#the-role-of-rlvr) · [Lec 5 slide 5](https://rlhfbook.com/teach/course/lec5-chap7/#5) · [video 3:29](https://www.youtube.com/watch?v=o4AB5xHIDdM&t=209)
 
 <!-- /lookup -->
 
@@ -228,21 +228,21 @@
 Cascade 2 reports final scores only. Cascade 1 reports every stage:
 
 <!-- scoreboard: 0 -->
-Nemotron-Cascade 1, 8B unified model; thinking on, except IFEval (thinking off). Change from the previous column in brackets. [C1 p. 14], [C1 p. 19], [C1 p. 21], [C1 p. 24], [C1 p. 25], [C1 p. 28]
+Nemotron-Cascade 1, 8B unified model; thinking on, except IFEval (thinking off). The figure adds the change from the previous column. [C1 p. 14], [C1 p. 19], [C1 p. 21], [C1 p. 24], [C1 p. 25], [C1 p. 28]
 
 | Benchmark | SFT | RLHF | IF-RL | Math RL | Code RL | SWE RL |
 |---|---|---|---|---|---|---|
-| MMLU | 83.0 | 83.1 (+0.1) | 83.4 (+0.3) | 83.4 (+0.0) | 83.7 (+0.3) | 83.7 (+0.0) |
-| MMLU-Pro | 74.4 | 77.8 (+3.4) | 74.5 (−3.3) | 75.0 (+0.5) | 75.3 (+0.3) | 75.7 (+0.4) |
-| GPQA Diamond | 63.5 | 66.8 (+3.3) | 66.1 (−0.7) | 65.7 (−0.4) | 67.4 (+1.7) | 66.5 (−0.9) |
-| ArenaHard | 70.0 | 90.1 (+20.1) | 88.0 (−2.1) | 87.0 (−1.0) | 87.8 (+0.8) | 87.9 (+0.1) |
-| IFEval | 70.8 | 50.1 (−20.7) | 90.4 (+40.3) | 92.1 (+1.7) | 90.7 (−1.4) | 90.2 (−0.5) |
-| IFBench | 21.2 | 24.5 (+3.3) | 40.5 (+16.0) | 40.4 (−0.1) | 38.1 (−2.3) | 40.8 (+2.7) |
-| AIME 2024 | 83.6 | 86.1 (+2.5) | 86.2 (+0.1) | 90.2 (+4.0) | 89.1 (−1.1) | 89.5 (+0.4) |
-| AIME 2025 | 72.8 | 75.0 (+2.2) | 75.2 (+0.2) | 81.9 (+6.7) | 80.5 (−1.4) | 80.1 (−0.4) |
-| LiveCodeBench v5 | 59.2 | 70.2 (+11.0) | 70.2 (+0.0) | 70.6 (+0.4) | 75.3 (+4.7) | 74.3 (−1.0) |
-| LiveCodeBench v6 | 56.7 | 67.2 (+10.5) | 66.7 (−0.5) | 67.4 (+0.7) | 71.5 (+4.1) | 71.1 (−0.4) |
-| SWE-bench Verified | 26.1 | 28.2 (+2.1) | 28.3 (+0.1) | 30.6 (+2.3) | 31.6 (+1.0) | 37.2 (+5.6) |
+| MMLU | 83.0 | 83.1 | 83.4 | 83.4 | 83.7 | 83.7 |
+| MMLU-Pro | 74.4 | 77.8 | 74.5 | 75.0 | 75.3 | 75.7 |
+| GPQA Diamond | 63.5 | 66.8 | 66.1 | 65.7 | 67.4 | 66.5 |
+| ArenaHard | 70.0 | 90.1 | 88.0 | 87.0 | 87.8 | 87.9 |
+| IFEval | 70.8 | 50.1 | 90.4 | 92.1 | 90.7 | 90.2 |
+| IFBench | 21.2 | 24.5 | 40.5 | 40.4 | 38.1 | 40.8 |
+| AIME 2024 | 83.6 | 86.1 | 86.2 | 90.2 | 89.1 | 89.5 |
+| AIME 2025 | 72.8 | 75.0 | 75.2 | 81.9 | 80.5 | 80.1 |
+| LiveCodeBench v5 | 59.2 | 70.2 | 70.2 | 70.6 | 75.3 | 74.3 |
+| LiveCodeBench v6 | 56.7 | 67.2 | 66.7 | 67.4 | 71.5 | 71.1 |
+| SWE-bench Verified | 26.1 | 28.2 | 28.3 | 30.6 | 31.6 | 37.2 |
 
 ![Score after each stage](figures/nemotron-cascade/scoreboard-0.png)
 <!-- /scoreboard -->
@@ -265,6 +265,9 @@ Nemotron-Cascade 1, 8B unified model; thinking on, except IFEval (thinking off).
 
 <!-- mentions -->
 
+<details markdown="1">
+<summary>Every mention by name (book 1, slides 2)</summary>
+
 **Book**
 
 - Chapter 12: [Balancing AI and Human Feedback Data](https://rlhfbook.com/c/12-synthetic-data#balancing-ai-and-human-feedback-data)
@@ -272,6 +275,8 @@ Nemotron-Cascade 1, 8B unified model; thinking on, except IFEval (thinking off).
 **Slides**
 
 - Q&A 3: [Cascade RL: A sequential recipe](https://rlhfbook.com/teach/course/qa-03/#5) · [Cascade RL 2: A sequential recipe + on-pol distillation](https://rlhfbook.com/teach/course/qa-03/#6)
+
+</details>
 
 <!-- /mentions -->
 

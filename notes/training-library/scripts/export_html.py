@@ -78,7 +78,7 @@ def absolute_links(html: str, base: pathlib.Path) -> str:
 
 def export(md_path: pathlib.Path, out_path: pathlib.Path) -> None:
     text = md_path.read_text(encoding="utf-8")
-    body = markdown.markdown(text, extensions=["tables", "footnotes"])
+    body = markdown.markdown(text, extensions=["tables", "footnotes", "md_in_html"])
     body = absolute_links(inline_figures(body, md_path.parent), md_path.parent)
     m = TITLE_RE.search(body)
     title = (m.group(1).strip() if m else md_path.stem).replace("<br>", " ")
