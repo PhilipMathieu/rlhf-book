@@ -212,7 +212,8 @@ def paper_bib_keys(data: dict) -> set[str]:
 
 def alias_pattern(data: dict) -> str:
     """Any name of the model, but not a later version: GLM-5 is not GLM-5.2."""
-    names = [r"[\s-]*".join(map(re.escape, re.split(r"[\s-]+", fold(a.strip())))) for a in data["aliases"] if a.strip(" -")]
+    names = [r"[\s-]*".join(map(re.escape, re.split(r"[\s-]+", fold(a.strip())))) for a in data["aliases"]
+             if any(ch.isalnum() for ch in a)]
     if not names:
         return r"(?!)"  # no name to look for: match nothing
     return rf"(?<![a-z0-9])(?:{'|'.join(names)})(?![a-z0-9]|[.]\d)"

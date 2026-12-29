@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import base64
 import html
+import math
 import re
 import sys
 import urllib.request
@@ -46,15 +47,19 @@ def blocks(text: str):
             yield block
 
 
-def powers(text: str) -> set[tuple[float, int]]:
-    """(3.0, 6) for each 3e-6. PDF text often puts the exponents of a table row on
-    their own line just above it; those are matched with the row's numbers."""
+def powers(text: str) -> set[float]:
+    """0.000003 for each 3e-6. PDF text often puts the exponents of a table row on
+    their own line just above it; each belongs to the number that ends below it."""
     text = c.fold(text)
-    found = {(float(m), int(e)) for m, e in SCI.findall(text)}
+    found = {float(f"{m}e-{e}") for m, e in SCI.findall(text)}
     lines = [line for line in text.splitlines() if line.strip()]
-    for i, line in enumerate(lines):
-        above = [int(e) for row in lines[max(0, i - 2):i] if EXPONENTS.match(row) for e in re.findall(r"\d+", row)]
-        found |= {(float(m), e) for m in BARE_POWER.findall(line) for e in above}
+    for above, line in zip(lines, lines[1:]):
+        if EXPONENTS.match(above):
+            raised = [(m.start(), m[1]) for m in re.finditer(r"[-−](\d+)", above)]
+            for m in BARE_POWER.finditer(line):
+                at, e = min(raised, key=lambda r: abs(r[0] - m.end()))
+                if abs(at - m.end()) <= 3:
+                    found.add(float(f"{m[1]}e-{e}"))
     return found
 
 
@@ -66,16 +71,16 @@ def values(text: str) -> set[float]:
 
 
 def missing_numbers(claim: str, evidence: str) -> list[str]:
-    have, have_powers, bad = values(evidence), powers(evidence), []
+    have, bad = values(evidence) | powers(evidence), []  # 3e-6 and 0.000003 are the same value
     claim = c.fold(claim)
     for m in SCI.finditer(claim):
-        if (float(m[1]), int(m[2])) not in have_powers:
+        if not any(math.isclose(v, float(f"{m[1]}e-{m[2]}")) for v in have):
             bad.append(m[0])
     claim = SCI.sub(" ", claim)
     for m in NUMBER.finditer(claim):
         value = float(m[1].replace(",", "")) * SCALE[m[2] or ""]
         slack = 0.5 * SCALE[m[2]] * (0.1 if "." in m[1] else 1) if m[2] else 0
-        if not any(abs(v - value) <= slack for v in have):
+        if not any(abs(v - value) <= slack or math.isclose(v, value) for v in have):
             bad.append(m[0].upper())
     return bad
 
