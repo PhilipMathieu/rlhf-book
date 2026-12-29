@@ -58,11 +58,12 @@ def powers(text: str) -> set[float]:
         if EXPONENTS.match(above):
             raised = [(m.start(), m[1]) for m in re.finditer(r"[-−](\d+)", above)]
             bare = list(BARE_POWER.finditer(line))
-            for i, m in enumerate(bare):
-                options = raised[i:i + 1] if len(raised) == len(bare) else raised
-                near = [e for at, e in options if abs(at - m.end()) <= 3]
-                if len(near) == 1:
-                    found.add(float(f"{m[1]}e-{near[0]}"))
+            near = [(m, r) for m in bare for r in raised if abs(r[0] - m.end()) <= 3]
+            if len(raised) == len(bare):
+                near = [pair for pair in zip(bare, raised) if pair in near]
+            for m, r in near:
+                if sum(m is a or r is b for a, b in near) == 1:  # neither has another candidate
+                    found.add(float(f"{m[1]}e-{r[1]}"))
     return found
 
 
