@@ -1,7 +1,7 @@
 # Scripts for the recipe library
 
 [The playbook](../PLAYBOOK.md) says when to run each one. Run from the repo
-root with `uv run python notes/paper-curricula/scripts/<script>`.
+root with `uv run python notes/training-library/scripts/<script>`.
 
 | Script | Does | Needs |
 |---|---|---|

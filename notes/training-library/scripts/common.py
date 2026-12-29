@@ -113,7 +113,7 @@ def pages(slug: str, key: str) -> dict[int, str]:
     if not path.is_file():
         raise FileNotFoundError(
             f"{path.relative_to(REPO)} is missing; run: "
-            f"uv run python notes/paper-curricula/scripts/ingest.py --refetch {slug}"
+            f"uv run python notes/training-library/scripts/ingest.py --refetch {slug}"
         )
     parts = PAGE_RE.split(path.read_text(encoding="utf-8"))
     return {int(parts[i]): parts[i + 1] for i in range(1, len(parts), 2)}

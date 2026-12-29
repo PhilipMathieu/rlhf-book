@@ -1,16 +1,16 @@
 ---
 name: paper-to-course-note
-description: Use when given a link to a model paper or technical report to break down, compare with the RLHF Book course, or add to notes/paper-curricula/, or when updating or checking an existing paper note there.
+description: Use when given a link to a model paper or technical report to break down, compare with the RLHF Book course, or add to notes/training-library/, or when updating or checking an existing paper note there.
 ---
 
 # Paper To Course Note
 
-Follow `notes/paper-curricula/PLAYBOOK.md` from step 1. It is the only copy of
+Follow `notes/training-library/PLAYBOOK.md` from step 1. It is the only copy of
 the procedure; read it in full before running anything.
 
 The task is complete when:
 
-- `uv run python notes/paper-curricula/scripts/check_note.py` prints `OK` for it
+- `uv run python notes/training-library/scripts/check_note.py` prints `OK` for it
 - step 6 of the playbook (the reread) is done; the checker cannot do it
 
 The result is a factsheet for looking things up: facts with page links, and
