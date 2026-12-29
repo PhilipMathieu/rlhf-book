@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-"""Export a paper-curricula note to standalone HTML.
+"""Export a training-library note to standalone HTML.
 
 Usage (from the repo root):
 
-    uv run --with markdown python notes/paper-curricula/scripts/export_html.py \\
-        notes/paper-curricula/<paper>.md [-o notes/paper-curricula/html/<paper>.html]
+    uv run --with markdown python notes/training-library/scripts/export_html.py \\
+        notes/training-library/<paper>.md [-o notes/training-library/html/<paper>.html]
 
 Renders tables and footnotes, and embeds figures in the page, so the output is
 one self-contained file in html/ (gitignored).
@@ -21,7 +21,7 @@ import sys
 import markdown
 
 HERE = pathlib.Path(__file__).resolve().parent
-ROOT_DIR = HERE.parent  # notes/paper-curricula/
+ROOT_DIR = HERE.parent  # notes/training-library/
 
 STYLE = """
 body{margin:0;background:#fff;color:#111;font:16px/1.6 Georgia,serif}

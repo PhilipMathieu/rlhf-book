@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Fill the generated parts of the factsheets and the library index.
 
-    uv run python notes/paper-curricula/scripts/render.py [<slug> ...]
+    uv run python notes/training-library/scripts/render.py [<slug> ...]
 
 With no slug, renders every factsheet. Always refreshes the README. Generated:
 

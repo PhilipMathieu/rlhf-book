@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 """Check factsheets for typos, wrong page links and broken course links.
 
-    uv run python notes/paper-curricula/scripts/check_note.py [<slug> ...]
-    uv run python notes/paper-curricula/scripts/check_note.py --show <slug>
-    uv run python notes/paper-curricula/scripts/check_note.py --live
+    uv run python notes/training-library/scripts/check_note.py [<slug> ...]
+    uv run python notes/training-library/scripts/check_note.py --show <slug>
+    uv run python notes/training-library/scripts/check_note.py --live
 
 Every row, bullet or paragraph with a number links its page, as [T3 p. 17], and
 each number must be on a page it links. --show prints each line beside the best
