@@ -128,7 +128,7 @@
 ## Results by stage
 
 <!-- scoreboard: 0 -->
-Tülu 3 405B; no thinking mode; higher is better on every row. Change from the previous stage in brackets. [T3 p. 8]
+Tülu 3 405B; no thinking mode; higher is better on every row. Change from the previous column in brackets. [T3 p. 8]
 
 | Benchmark | SFT | DPO | RLVR |
 |---|---|---|---|

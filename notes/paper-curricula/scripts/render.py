@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 import sys
+import textwrap
 
 import common as c
 
@@ -81,7 +82,7 @@ def scoreboard(slug: str, i: int, data: dict) -> str:
     board = data["scoreboards"][i]
     names = [s["name"] for s in board["stages"]]
     where = ", ".join(dict.fromkeys(f"[{s['source']} p. {s['page']}]" for s in board["stages"]))
-    lines = [f"{board['variant']}; {board['eval_mode']}. Change from the previous stage in brackets. {where}",
+    lines = [f"{board['variant']}; {board['eval_mode']}. Change from the previous column in brackets. {where}",
              "", "| Benchmark | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
     lines += [f"| {r['name']} | " + " | ".join(cell(r["values"], j) for j in range(len(names))) + " |"
               for r in board["rows"]]
@@ -99,7 +100,7 @@ def figure(slug: str, i: int, board: dict) -> None:
     limit = 20
     fig, ax = plt.subplots(figsize=(2.6 + 1.25 * len(stages), 1.5 + 0.42 * len(rows)))
     im = ax.imshow(shown, cmap="RdBu", vmin=-limit, vmax=limit, aspect="auto")
-    ax.set_xticks(range(len(stages)), [s["name"] for s in stages])
+    ax.set_xticks(range(len(stages)), [textwrap.fill(s["name"], 12) for s in stages])
     ax.set_yticks(range(len(rows)), [r["name"] for r in rows])
     ax.xaxis.tick_top()
     ax.tick_params(length=0)
@@ -114,7 +115,7 @@ def figure(slug: str, i: int, board: dict) -> None:
             ax.text(x, y, cell(r["values"], x), ha="center", va="center", fontsize=8.5,
                     color="white" if abs(shown[y][x]) > 0.65 * limit else "#222222")
     ax.set_title(f"{board['title']}\n{board['variant']}", fontsize=10, loc="left", pad=12)
-    fig.colorbar(im, ax=ax, label="change from previous stage (points)", extend="both", shrink=0.8)
+    fig.colorbar(im, ax=ax, label="change from previous column (points)", extend="both", shrink=0.8)
     out = c.NOTES / "figures" / slug / f"scoreboard-{i}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=160, bbox_inches="tight")
@@ -138,6 +139,7 @@ def rendered(slug: str) -> str:
 
 def sources(text: str, data: dict) -> str:
     """Link targets for [T3 p. 17] and [CARD]."""
+    text = re.sub(r"<!-- sources -->.*?<!-- /sources -->", "", text, flags=re.S)
     cited = sorted({(k, int(n or 0)) for k, n in c.CITE.findall(text) if k in data["sources"]})
     return "\n" + "\n".join(f"[{k} p. {n}]: {c.page_url(data, k, n)}" if n else f"[{k}]: {c.page_url(data, k, 1)}"
                             for k, n in cited) + "\n\n"
@@ -145,7 +147,7 @@ def sources(text: str, data: dict) -> str:
 
 def field(text: str, name: str) -> str:
     m = re.search(rf"^\| \*\*{name}\*\* \| (.+?) \|", text, re.M)
-    return c.CITE.sub("", m.group(1)).strip() if m else ""
+    return re.sub(r"[\s,;]+$", "", c.CITE.sub("", m.group(1))) if m else ""
 
 
 def readme() -> str:

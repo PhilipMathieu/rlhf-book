@@ -1,0 +1,181 @@
+{
+  "slug": "deepseek-r1",
+  "aliases": [
+    "DeepSeek-R1",
+    "DeepSeek R1",
+    "R1-Zero"
+  ],
+  "sources": {
+    "R1": {
+      "role": "paper",
+      "arxiv": "2501.12948",
+      "version": "v2",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "published": "2025-01-22"
+    }
+  },
+  "scoreboards": [
+    {
+      "title": "Score after each stage",
+      "variant": "DeepSeek-R1",
+      "eval_mode": "thinking on; higher is better on every row",
+      "stages": [
+        {
+          "name": "SFT (Dev1)",
+          "source": "R1",
+          "page": 9,
+          "column": 1
+        },
+        {
+          "name": "RL (Dev2)",
+          "source": "R1",
+          "page": 9,
+          "column": 2
+        },
+        {
+          "name": "SFT (Dev3)",
+          "source": "R1",
+          "page": 9,
+          "column": 3
+        },
+        {
+          "name": "RL (R1)",
+          "source": "R1",
+          "page": 9,
+          "column": 4
+        }
+      ],
+      "rows": [
+        {
+          "name": "MMLU-Pro",
+          "values": [
+            74.1,
+            83.8,
+            83.1,
+            84.0
+          ]
+        },
+        {
+          "name": "GPQA Diamond",
+          "values": [
+            66.1,
+            70.7,
+            71.2,
+            71.5
+          ]
+        },
+        {
+          "name": "SimpleQA",
+          "values": [
+            17.8,
+            28.2,
+            24.9,
+            30.1
+          ]
+        },
+        {
+          "name": "IF-Eval",
+          "values": [
+            71.7,
+            72.0,
+            78.1,
+            83.3
+          ]
+        },
+        {
+          "name": "AlpacaEval 2.0",
+          "label": "AlpacaEval2.0",
+          "values": [
+            50.1,
+            55.8,
+            62.1,
+            87.6
+          ]
+        },
+        {
+          "name": "ArenaHard",
+          "values": [
+            77.0,
+            73.2,
+            75.6,
+            92.3
+          ]
+        },
+        {
+          "name": "LiveCodeBench",
+          "values": [
+            57.5,
+            63.5,
+            64.6,
+            65.9
+          ]
+        },
+        {
+          "name": "Codeforces percentile",
+          "label": "Codeforces (Percentile)",
+          "values": [
+            84.5,
+            90.5,
+            92.1,
+            96.3
+          ]
+        },
+        {
+          "name": "SWE-bench Verified",
+          "label": "SWE Verified",
+          "values": [
+            39.6,
+            44.6,
+            45.6,
+            49.2
+          ]
+        },
+        {
+          "name": "Aider-Polyglot",
+          "values": [
+            6.7,
+            25.6,
+            44.8,
+            53.3
+          ]
+        },
+        {
+          "name": "AIME 2024",
+          "values": [
+            59.0,
+            74.0,
+            78.1,
+            79.8
+          ]
+        },
+        {
+          "name": "MATH-500",
+          "values": [
+            94.2,
+            95.9,
+            95.4,
+            97.3
+          ]
+        },
+        {
+          "name": "CNMO 2024",
+          "values": [
+            58.0,
+            73.9,
+            77.3,
+            78.8
+          ]
+        },
+        {
+          "name": "C-Eval",
+          "values": [
+            85.7,
+            91.9,
+            86.4,
+            91.8
+          ]
+        }
+      ]
+    }
+  ]
+}
