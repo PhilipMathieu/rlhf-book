@@ -27,4 +27,4 @@ diagrams/generated/
 diagrams/feedback*/
 images/*_tokens.png
 teach/subs/
-teach/index.json
+# transcripts.json is committed intentionally — pre-built search index
