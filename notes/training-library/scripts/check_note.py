@@ -27,6 +27,9 @@ REQUIRED = ["Not reported", "Where the course mentions it"]
 FIELDS = ["Paper", "Paper date", "From", "Base model", "Sizes", "Recipe"]
 SCALE = {"": 1, "k": 1e3, "m": 1e6, "b": 1e9, "t": 1e12}
 NUMBER = re.compile(r"(?<![a-z\d.])(\d+(?:,\d{3})*(?:\.\d+)?)([kmbt])?(?![a-z\d])")
+SCI = re.compile(r"(?<![a-z\d.])(\d+(?:\.\d+)?) ?(?:e|[×x*] ?10 ?\^?) ?[-−]0*(\d+)(?!\d)")  # 3e-6, 3 × 10−6
+BARE_POWER = re.compile(r"(?<![a-z\d.])(\d+(?:\.\d+)?) ?(?:e|[×x*] ?10)(?![a-z\d]| ?\^?[-−]\d)")  # exponent lost
+EXPONENTS = re.compile(r"^[ \t]*[-−]\d{1,2}(?:[ \t]+[-−]\d{1,2})*[ \t]*$", re.M)  # a line of them
 NAMES = re.compile(  # digits that are part of a name
     r"\b(?:stages?|tables?|figures?|aime|alpacaeval|arenahard v|terminal-bench|terminus"
     r"|cascade|t[uü]lu|qwen|llama|nemotron|olmo|glm|gpt|claude|gemini|deepseek|kimi)[ -]?[a-z]?\d[\d.]*(?:(?:,| and) \d+)*"
@@ -43,15 +46,32 @@ def blocks(text: str):
             yield block
 
 
-def values(text: str) -> set[float]:
+def powers(text: str) -> set[tuple[float, int]]:
+    """(3.0, 6) for each 3e-6. PDF text often puts the exponents of a table row on
+    their own line just above it; those are matched with the row's numbers."""
     text = c.fold(text)
+    found = {(float(m), int(e)) for m, e in SCI.findall(text)}
+    lines = [line for line in text.splitlines() if line.strip()]
+    for i, line in enumerate(lines):
+        above = [int(e) for row in lines[max(0, i - 2):i] if EXPONENTS.match(row) for e in re.findall(r"\d+", row)]
+        found |= {(float(m), e) for m in BARE_POWER.findall(line) for e in above}
+    return found
+
+
+def values(text: str) -> set[float]:
+    """Ordinary numbers; the digits of a power of ten do not count on their own."""
+    text = BARE_POWER.sub(" ", SCI.sub(" ", EXPONENTS.sub(" ", c.fold(text))))
     found = {float(n.replace(",", "")) * SCALE[u] for n, u in NUMBER.findall(text)}
     return found | {float(n) for n in re.findall(r"\d+(?:\.\d+)?", text.replace(",", ""))}
 
 
 def missing_numbers(claim: str, evidence: str) -> list[str]:
-    have, bad = values(evidence), []
+    have, have_powers, bad = values(evidence), powers(evidence), []
     claim = c.fold(claim)
+    for m in SCI.finditer(claim):
+        if (float(m[1]), int(m[2])) not in have_powers:
+            bad.append(m[0])
+    claim = SCI.sub(" ", claim)
     for m in NUMBER.finditer(claim):
         value = float(m[1].replace(",", "")) * SCALE[m[2] or ""]
         slack = 0.5 * SCALE[m[2]] * (0.1 if "." in m[1] else 1) if m[2] else 0
@@ -166,6 +186,19 @@ def live() -> list[str]:
                 targets.add(("book", stem, None if h["heading"] == "(top)" else h["heading"]))
             elif h["file"].startswith("teach/") and h["heading"] in c.slide_numbers(stem):
                 targets.add(("slides", stem, h["heading"]))
+    # Course links typed into a factsheet, outside the generated blocks
+    typed = {u.rstrip(".,;") for slug in c.slugs() for block in blocks((c.NOTES / f"{slug}.md").read_text(encoding="utf-8"))
+             for u in re.findall(rf"{re.escape(c.SITE)}/[^\s)\]]+", block)}
+    for link in sorted(typed):
+        url, _, anchor = link.partition("#")
+        try:
+            body = page(url)
+        except OSError as e:
+            errs.append(f"{link}: {e}")
+            continue
+        slide = f'data-index="{int(anchor) - 1}"' if anchor.isdigit() else f'id="{html.escape(anchor)}"'
+        if anchor and slide not in body:
+            errs.append(f"{url} has no #{anchor}")
     for kind, stem, heading in sorted(targets, key=str):
         try:
             if kind == "book":
@@ -181,7 +214,7 @@ def live() -> list[str]:
                     errs.append(f"{url}#{n} is not {heading!r}" + (f"; it is now slide {now[0]}" if now else ""))
         except OSError as e:
             errs.append(f"{stem}: {e}")
-    print(f"checked {len(targets)} course links on {len(cache)} pages")
+    print(f"checked {len(targets)} course links and {len(typed)} typed by hand, on {len(cache)} pages")
     return errs
 
 
