@@ -28,8 +28,10 @@ REQUIRED = ["Not reported", "Where the course mentions it"]
 FIELDS = ["Paper", "Paper date", "From", "Base model", "Sizes", "Recipe"]
 SCALE = {"": 1, "k": 1e3, "m": 1e6, "b": 1e9, "t": 1e12}
 NUMBER = re.compile(r"(?<![a-z\d.])(\d+(?:,\d{3})*(?:\.\d+)?)([kmbt])?(?![a-z\d])")
-SCI = re.compile(r"(?<![a-z\d.])(\d+(?:\.\d+)?) ?(?:e|[×x*] ?10 ?\^?) ?[-−]0*(\d+)(?!\d)")  # 3e-6, 3 × 10−6
-BARE_POWER = re.compile(r"(?<![a-z\d.])(\d+(?:\.\d+)?) ?(?:e|[×x*] ?10)(?![a-z\d]| ?\^?[-−]\d)")  # exponent lost
+SCI = re.compile(  # 3e-6, 3 × 10−6, 1e6, 3 × 10^6; 3 × 106 is not read as a power
+    r"(?<![a-z\d.])(\d+(?:\.\d+)?) ?(?:(?:e|[×x*] ?10 ?\^?) ?[-−](\d+)(?!\d)|(?:e|[×x*] ?10 ?\^) ?\+?(\d+)(?![a-z\d]))")
+BARE_POWER = re.compile(r"(?<![a-z\d.])(\d+(?:\.\d+)?) ?(?:e|[×x*] ?10)(?![a-z\d]| ?\^| ?[-−+]\d)")  # exponent lost
+SUPERSCRIPT = re.compile(r"(?<=10)[⁺⁻]?[⁰¹²³⁴-⁹]+")
 EXPONENTS = re.compile(r"^[ \t]*[-−]\d{1,2}(?:[ \t]+[-−]\d{1,2})*[ \t]*$", re.M)  # a line of them
 NAMES = re.compile(  # digits that are part of a name
     r"\b(?:stages?|tables?|figures?|aime|alpacaeval|arenahard v|terminal-bench|terminus"
@@ -47,12 +49,21 @@ def blocks(text: str):
             yield block
 
 
+def plain(text: str) -> str:
+    """Folded text, with 10⁶ as 10^6 so that it does not become 106."""
+    return c.fold(SUPERSCRIPT.sub(lambda m: "^" + m[0], text))
+
+
+def power(m: re.Match) -> float:
+    return float(f"{m[1]}e-{m[2]}" if m[2] else f"{m[1]}e{m[3]}")
+
+
 def powers(text: str) -> set[float]:
     """0.000003 for each 3e-6. PDF text often puts the exponents of a table row on
     their own line just above it; each belongs to the number that ends below it.
     With one exponent per number they pair in order; otherwise only a clear match counts."""
-    text = c.fold(text)
-    found = {float(f"{m}e-{e}") for m, e in SCI.findall(text)}
+    text = plain(text)
+    found = {power(m) for m in SCI.finditer(text)}
     lines = [line for line in text.splitlines() if line.strip()]
     for above, line in zip(lines, lines[1:]):
         if EXPONENTS.match(above):
@@ -69,16 +80,16 @@ def powers(text: str) -> set[float]:
 
 def values(text: str) -> set[float]:
     """Ordinary numbers; the digits of a power of ten do not count on their own."""
-    text = BARE_POWER.sub(" ", SCI.sub(" ", EXPONENTS.sub(" ", c.fold(text))))
+    text = BARE_POWER.sub(" ", SCI.sub(" ", EXPONENTS.sub(" ", plain(text))))
     found = {float(n.replace(",", "")) * SCALE[u] for n, u in NUMBER.findall(text)}
     return found | {float(n) for n in re.findall(r"\d+(?:\.\d+)?", text.replace(",", ""))}
 
 
 def missing_numbers(claim: str, evidence: str) -> list[str]:
     have, bad = values(evidence) | powers(evidence), []  # 3e-6 and 0.000003 are the same value
-    claim = c.fold(claim)
+    claim = plain(claim)
     for m in SCI.finditer(claim):
-        if not any(math.isclose(v, float(f"{m[1]}e-{m[2]}")) for v in have):
+        if not any(math.isclose(v, power(m)) for v in have):
             bad.append(m[0])
     claim = SCI.sub(" ", claim)
     for m in NUMBER.finditer(claim):
