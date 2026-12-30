@@ -1,0 +1,17 @@
+{
+  "slug": "gemma-3",
+  "aliases": [
+    "Gemma 3 Technical Report",
+    "Gemma 3"
+  ],
+  "sources": {
+    "G3": {
+      "role": "paper",
+      "arxiv": "2503.19786",
+      "version": "v1",
+      "title": "Gemma 3 Technical Report",
+      "published": "2025-03-25"
+    }
+  },
+  "scoreboards": []
+}

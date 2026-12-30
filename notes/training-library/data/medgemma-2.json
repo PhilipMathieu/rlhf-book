@@ -1,0 +1,22 @@
+{
+  "slug": "medgemma-2",
+  "aliases": [
+    "MedGemma 2"
+  ],
+  "sources": {
+    "G4": {
+      "role": "context",
+      "arxiv": "2607.02770",
+      "version": "v2",
+      "title": "Gemma 4 Technical Report",
+      "published": "2026-07-02"
+    },
+    "CARD": {
+      "role": "post",
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card.md",
+      "published": "2026-12-03",
+      "retrieved": "2026-12-30"
+    }
+  },
+  "scoreboards": []
+}

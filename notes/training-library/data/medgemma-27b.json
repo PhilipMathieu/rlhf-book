@@ -1,0 +1,29 @@
+{
+  "slug": "medgemma-27b",
+  "aliases": [
+    "MedGemma Technical Report",
+    "MedGemma 27B"
+  ],
+  "sources": {
+    "MG": {
+      "role": "paper",
+      "arxiv": "2507.05201",
+      "version": "v4",
+      "title": "MedGemma Technical Report",
+      "published": "2025-07-07"
+    },
+    "G3": {
+      "role": "context",
+      "arxiv": "2503.19786",
+      "version": "v1",
+      "title": "Gemma 3 Technical Report",
+      "published": "2025-03-25"
+    },
+    "MC1": {
+      "role": "page",
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.md",
+      "retrieved": "2026-12-30"
+    }
+  },
+  "scoreboards": []
+}

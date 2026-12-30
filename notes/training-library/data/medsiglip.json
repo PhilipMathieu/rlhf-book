@@ -1,0 +1,34 @@
+{
+  "slug": "medsiglip",
+  "aliases": [
+    "MedGemma Technical Report",
+    "MedSigLIP"
+  ],
+  "sources": {
+    "MG": {
+      "role": "paper",
+      "arxiv": "2507.05201",
+      "version": "v4",
+      "title": "MedGemma Technical Report",
+      "published": "2025-07-07"
+    },
+    "S": {
+      "role": "context",
+      "arxiv": "2303.15343",
+      "version": "v4",
+      "title": "Sigmoid Loss for Language Image Pre-Training",
+      "published": "2023-03-27"
+    },
+    "MSC": {
+      "role": "page",
+      "url": "https://developers.google.com/health-ai-developer-foundations/medsiglip/model-card.md",
+      "retrieved": "2026-12-30"
+    },
+    "MC1": {
+      "role": "page",
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.md",
+      "retrieved": "2026-12-30"
+    }
+  },
+  "scoreboards": []
+}
